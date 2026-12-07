@@ -609,7 +609,7 @@ details.ib-help summary { cursor:pointer; color:#0ff; font-size:11.5px; letter-s
     <div class="matrix-title" style="color:#ffa500;">ЖИВІ РУХИ КИТІВ</div>
     <div class="whale-status" id="whaleStatus">⏳ Перший опитувальний цикл (до ~2 хв)...</div>
     <div id="whaleAlerts" style="min-height:40px;"></div>
-    <div class="matrix-title" style="color:#ffa500; margin-top:18px;">МОНІТОРИНГОВІ ГАМАНЦІ</div>
+    <div class="matrix-title" style="color:#ffa500; margin-top:18px; display:flex; justify-content:space-between; align-items:center;">МОНІТОРИНГОВІ ГАМАНЦІ (50)<button id="whaleTblBtn" onclick="ibToggleWhaleTbl()" style="background:transparent; border:1px solid rgba(255,165,0,0.4); color:#ffa500; font-size:10px; padding:3px 10px; cursor:pointer; font-family:'Space Grotesk',sans-serif; letter-spacing:1px;">▾ ЗГОРНУТИ</button></div>
     <div id="whaleTable" style="font-size:12px; color:#bcd; margin-top:6px;">⏳ Завантаження...</div>
   </div>
 
@@ -625,6 +625,7 @@ details.ib-help summary { cursor:pointer; color:#0ff; font-size:11.5px; letter-s
       </div>
       <div class="nm-scale"><span>ВЕДМЖИЙ -100</span><span>0</span><span>+100 БИЧИЙ</span></div>
     </div>
+    <div id="newsSrc" style="font-size:11.5px; margin-top:8px; color:#8ab;">⏳ Перевіряю доступність новинних каналів...</div>
     <div id="newsList" style="margin-top:10px;">⏳ Завантажую новинні фіди...</div>
   </div>
 
@@ -891,36 +892,38 @@ loadCryptoEconomy(); setInterval(loadCryptoEconomy, 25000);
    3. РОБОТ-АНАЛІЗАТОР (RESONATOR AI)
    ============================================== */
 async function getYahooData(ticker) {
-  // v5: corsproxy.io тепер вимагає ключ — РЕЙС ланцюга паралельно: пряме → allorigins → cors.workers → codetabs → cors.eu.org
+  // v6: ланцюг живих каналів — пряме → cors.lol → allorigins → codetabs → cors.eu.org (дві хвилі)
   const target = 'https://query1.finance.yahoo.com/v8/finance/chart/' + ticker;
   const chain = [
     (u) => u,
+    (u) => 'https://api.cors.lol/?url=' + encodeURIComponent(u),
     (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
-    (u) => 'https://test.cors.workers.dev/?' + u,
     (u) => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
     (u) => 'https://cors.eu.org/' + u
   ];
-  const tasks = chain.map(async (wrap) => {
-    const c = new AbortController(); const t = setTimeout(() => c.abort(), 6000);
+  const waves = [chain.slice(0, 3), chain.slice(3)];
+  for (const wave of waves) {
+    if (!wave.length) continue;
     try {
-      const r = await fetch(wrap(target), { signal: c.signal });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const d = await r.json();
-      const m = d.chart.result[0].meta;
-      const p = m.regularMarketPrice;
-      const prev = m.chartPreviousClose;
-      if (!p || !prev) throw new Error('bad payload');
-      return ((p - prev) / prev) * 100;
-    } finally { clearTimeout(t); }
-  });
-  try {
-    const v = await Promise.any(tasks);
-    try { localStorage.setItem('ib_yh_' + ticker, String(v)); } catch(e) {}
-    return v;
-  } catch(e) {
-    try { const cached = localStorage.getItem('ib_yh_' + ticker); if (cached !== null) return parseFloat(cached); } catch(e2) {}
-    return null;
+      const v = await Promise.any(wave.map(async (wrap) => {
+        const c = new AbortController(); const t = setTimeout(() => c.abort(), 8000);
+        try {
+          const r = await fetch(wrap(target), { signal: c.signal });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const d = await r.json();
+          const m = d.chart.result[0].meta;
+          const p = m.regularMarketPrice;
+          const prev = m.chartPreviousClose;
+          if (!p || !prev) throw new Error('bad payload');
+          return ((p - prev) / prev) * 100;
+        } finally { clearTimeout(t); }
+      }));
+      try { localStorage.setItem('ib_yh_' + ticker, String(v)); } catch(e) {}
+      return v;
+    } catch(e) { /* наступна хвиля */ }
   }
+  try { const cached = localStorage.getItem('ib_yh_' + ticker); if (cached !== null) return parseFloat(cached); } catch(e2) {}
+  return null;
 }
 
 async function runAutoAnalyzer() {
@@ -1067,12 +1070,20 @@ const IB = {
   save() { localStorage.setItem('ib_keys', JSON.stringify(this.keys)); localStorage.setItem('ib_proxy', String(this.proxyIdx)); localStorage.setItem('ib_sound', this.soundOn ? '1':'0'); localStorage.setItem('ib_toast', this.toastOn ? '1':'0'); }
 };
 
-const PROXIES = [
-  u => u,
-  u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
-  u => 'https://test.cors.workers.dev/?' + u,
-  u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
-  u => 'https://cors.eu.org/' + u
+// Канали доставки даних (v6): кожен канал може мати post-обробку.
+// Порядок: rss2json (нативний CORS) → пряме → cors.lol → allorigins → codetabs → cors.eu.org
+const IB_CHANNELS = [
+  { id: 'rss2json', wrap: u => 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(u),
+    post: (out, isText) => {
+      const j = (typeof out === 'string') ? JSON.parse(out) : out;
+      if (!j || j.status !== 'ok' || !Array.isArray(j.items)) throw new Error('rss2json err');
+      return { __rss2json: true, items: j.items.map(i => ({ t: i.title || '', d: i.pubDate || '' })) };
+    } },
+  { id: 'direct', wrap: u => u },
+  { id: 'cors.lol', wrap: u => 'https://api.cors.lol/?url=' + encodeURIComponent(u) },
+  { id: 'allorigins', wrap: u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u) },
+  { id: 'codetabs', wrap: u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u) },
+  { id: 'cors.eu.org', wrap: u => 'https://cors.eu.org/' + u }
 ];
 
 async function timedFetch(url, ms, opts) {
@@ -1080,19 +1091,39 @@ async function timedFetch(url, ms, opts) {
   try { return await fetch(url, Object.assign({ signal: c.signal }, opts || {})); } finally { clearTimeout(t); }
 }
 
-// Розумний fetch: РЕЙС усіх каналів паралельно (пряме + 4 проксі), переможець запам'ятовується
-async function smartFetch(url, type) {
-  const tasks = PROXIES.map(async wrap => {
-    const r = await timedFetch(wrap(url), 8000);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const out = (type === 'text') ? await r.text() : await r.json();
-    return { out, idx: PROXIES.indexOf(wrap) };
-  });
-  try {
-    const winner = await Promise.any(tasks);
-    IB.proxyIdx = winner.idx; IB.save();
-    return winner.out;
-  } catch(e) { throw new Error('smartFetch: всі канали недоступні'); }
+function ibChannelOrder(preferred) {
+  const all = IB_CHANNELS.map((_, i) => i);
+  const pref = (preferred !== undefined && preferred !== null && preferred >= 0 && preferred < IB_CHANNELS.length)
+    ? preferred : IB.proxyIdx;
+  if (pref && pref > 0 && pref < IB_CHANNELS.length) return [pref, ...all.filter(i => i !== pref)];
+  return all;
+}
+
+// smartFetch v6: дві хвилі каналів + валідація відповіді + пам'ять каналу, щоб не вбивати rate-limits мертвими спробами
+async function smartFetch(url, type, opts) {
+  const o = opts || {};
+  const isText = (type === 'text');
+  const validate = o.validate || ((x) => x != null);
+  const order = ibChannelOrder(o.preferred);
+  const waves = [order.slice(0, 3), order.slice(3)];
+  for (const wave of waves) {
+    if (!wave.length) continue;
+    try {
+      const winner = await Promise.any(wave.map(async (ci) => {
+        const ch = IB_CHANNELS[ci];
+        const r = await timedFetch(ch.wrap(url), o.timeout || 9000);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        let out = isText ? await r.text() : await r.json();
+        if (ch.post) out = ch.post(out, isText);
+        if (!validate(out)) throw new Error('bad payload');
+        return { out, ci };
+      }));
+      IB.proxyIdx = winner.ci; IB.save();
+      if (o.remember) { try { o.remember(winner.ci); } catch (e) {} }
+      return winner.out;
+    } catch (e) { /* наступна хвиля */ }
+  }
+  throw new Error('smartFetch: всі канали недоступні');
 }
 
 function ibToast(kind, title, msg, ms) {
@@ -1587,16 +1618,38 @@ function ibRenderWhales() {
 ibWhaleCycleTick(); setInterval(ibWhaleCycleTick, 15000);
 ibWhaleEthUsdtCycle(); setInterval(ibWhaleEthUsdtCycle, 180000);
 ibWhaleAlertFeed(); setInterval(ibWhaleAlertFeed, 150000);
+
+// Згортання/розгортання таблиці 50 гаманців (стан зберігається у localStorage)
+function ibApplyWhaleTbl() {
+  const tb = document.getElementById('whaleTable');
+  const btn = document.getElementById('whaleTblBtn');
+  if (!tb || !btn) return;
+  const open = localStorage.getItem('ib_whale_tbl') !== '0';
+  tb.style.display = open ? '' : 'none';
+  btn.textContent = open ? '▾ ЗГОРНУТИ' : '▶ РОЗГОРНУТИ (50 ГАМАНЦІВ)';
+}
+function ibToggleWhaleTbl() {
+  const open = localStorage.getItem('ib_whale_tbl') !== '0';
+  try { localStorage.setItem('ib_whale_tbl', open ? '0' : '1'); } catch (e) {}
+  ibApplyWhaleTbl();
+}
+window.ibToggleWhaleTbl = ibToggleWhaleTbl;
+ibApplyWhaleTbl();
+
 ibRenderWhales();
 window.__ibWhale = ibWhaleState;
 
 /* ==============================================
-   8. V5 МОДУЛЬ C: NEWS RADAR (RSS + СЕНТИМЕНТ)
+   8. V6 МОДУЛЬ C: NEWS RADAR (багатоканальний + СЕНТИМЕНТ)
+   Канали: rss2json (нативний CORS), пряме, cors.lol, allorigins,
+   codetabs, cors.eu.org + HN Algolia (нативний CORS).
+   Кожен фід пам'ятає канал, що спрацював — мінімум зайвих запитів.
    ============================================== */
 const IB_FEEDS = [
-  { name: 'GoogleNews', url: 'https://news.google.com/rss/search?q=bitcoin+OR+crypto&hl=en-US&gl=US&ceid=US:en' },
+  { name: 'GoogleNews', url: 'https://news.google.com/rss/search?q=bitcoin+OR+crypto+OR+ethereum&hl=en-US&gl=US&ceid=US:en' },
   { name: 'Cointelegraph', url: 'https://cointelegraph.com/rss' },
-  { name: 'Decrypt', url: 'https://decrypt.co/feed' }
+  { name: 'Decrypt', url: 'https://decrypt.co/feed' },
+  { name: 'BingBTC', url: 'https://www.bing.com/news/search?q=bitcoin+OR+crypto&format=RSS' }
 ];
 const IB_LEXICON_BULL = [
   [/rate cut|cutting rates|dovish/i, 2], [/surge|soars?|rally|jumps?/i, 1.5],
@@ -1613,9 +1666,9 @@ const IB_LEXICON_BEAR = [
   [/lawsuit|sues|probe|indict|charges|fraud|guilty/i, 1.5],
   [/ban[s]?|banned|crackdown|seize[sd]?|seizure/i, 1.5],
   [/default|bankrupt|insolven/i, 2], [/tariff[s]?|war|escalat/i, 1],
-  [/warns?|warning|risk of/i, 1], [/herzlich|die|dead/i, 0]
+  [/warns?|warning|risk of/i, 1]
 ];
-const ibNewsState = { items: [], pressure: 0, breaking: [], lastFetch: 0 };
+const ibNewsState = { items: [], pressure: 0, breaking: [], lastFetch: 0, byFeed: {}, raw: {}, stale: false };
 
 function ibNewsScore(title) {
   let s = 0;
@@ -1623,48 +1676,104 @@ function ibNewsScore(title) {
   IB_LEXICON_BEAR.forEach(([re, w]) => { if (re.test(title)) s -= w; });
   return s;
 }
-function ibParseFeed(xmlText, srcName) {
+
+function ibParseRssXml(xmlText, srcName) {
   try {
     const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+    if (doc.querySelector('parsererror')) return [];
     const out = [];
-    doc.querySelectorAll('item').forEach(it => {
+    doc.querySelectorAll('item, entry').forEach(it => {
       const t = (it.querySelector('title') || {}).textContent || '';
-      const d = (it.querySelector('pubDate') || {}).textContent || '';
+      const d = (it.querySelector('pubDate') || {}).textContent || (it.querySelector('updated') || {}).textContent || '';
+      if (!t) return;
       out.push({ src: srcName, title: t.trim(), d: new Date(d), score: ibNewsScore(t.trim()) });
     });
     return out;
-  } catch(e) { return []; }
+  } catch (e) { return []; }
+}
+
+function ibParseFeed(payload, srcName) {
+  if (payload && payload.__rss2json) {
+    return (payload.items || []).map(i => {
+      let dt = i.d || '';
+      // rss2json віддає UTC у форматі "2026-12-07 08:55:00" — нормалізуємо до ISO-UTC
+      if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(dt)) dt = dt.replace(' ', 'T') + 'Z';
+      const title = (i.t || '').trim();
+      return { src: srcName, title, d: new Date(dt), score: ibNewsScore(title) };
+    }).filter(n => n.title);
+  }
+  if (typeof payload === 'string') return ibParseRssXml(payload, srcName);
+  return [];
+}
+
+async function ibFetchOneFeed(f) {
+  const validate = t => !!t && (
+    (typeof t === 'object' && t.__rss2json && (t.items || []).length > 0) ||
+    (typeof t === 'string' && t.length > 200 && t.indexOf('<item') > -1));
+  try {
+    const payload = await smartFetch(f.url, 'text', {
+      preferred: ibNewsChan[f.name] !== undefined ? ibNewsChan[f.name] : 0,
+      validate,
+      remember: ci => { ibNewsChan[f.name] = ci; try { localStorage.setItem('ib_news_chan', JSON.stringify(ibNewsChan)); } catch (e) {} },
+      timeout: 12000
+    });
+    const items = ibParseFeed(payload, f.name);
+    ibNewsState.raw[f.name] = items;
+    ibNewsState.byFeed[f.name] = { ok: items.length, err: '', at: Date.now() };
+  } catch (e) {
+    ibNewsState.byFeed[f.name] = { ok: 0, err: ((e && e.message) || 'fail').slice(0, 40), at: Date.now() };
+  }
+  ibNewsRecompute();
+}
+
+// Hacker News (Algolia) — нативний CORS, працює без проксі
+async function ibFetchHN() {
+  try {
+    const r = await timedFetch('https://hn.algolia.com/api/v1/search_by_date?query=bitcoin%20OR%20crypto&tags=story&hitsPerPage=30', 10000);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    const items = (d.hits || []).filter(h => h.title && h.created_at)
+      .map(h => ({ src: 'HN', title: h.title.trim(), d: new Date(h.created_at), score: ibNewsScore(h.title.trim()) }));
+    ibNewsState.raw['HN'] = items;
+    ibNewsState.byFeed['HN'] = { ok: items.length, err: '', at: Date.now() };
+  } catch (e) {
+    ibNewsState.byFeed['HN'] = { ok: 0, err: ((e && e.message) || 'fail').slice(0, 40), at: Date.now() };
+  }
+  ibNewsRecompute();
 }
 
 async function ibFetchNews() {
-  const results = await Promise.all(IB_FEEDS.map(async f => {
-    try { return ibParseFeed(await smartFetch(f.url, 'text'), f.name); } catch(e) { return []; }
-  }));
+  // Пакети з інтервалом 1.4 с — не бомбимо rate-limits проксі
+  IB_FEEDS.forEach((f, i) => setTimeout(() => { ibFetchOneFeed(f).catch(() => {}); }, i * 1400));
+  setTimeout(() => { ibFetchHN().catch(() => {}); }, IB_FEEDS.length * 1400 + 600);
+}
+
+function ibNewsRecompute() {
   const now = Date.now();
-  let items = results.flat()
-    .filter(n => n.d && !isNaN(n.d.getTime()) && (now - n.d.getTime()) < 8 * 3600000)
+  let items = [];
+  Object.keys(ibNewsState.raw).forEach(k => { items = items.concat(ibNewsState.raw[k]); });
+  items = items.filter(n => n.d && !isNaN(n.d.getTime()) && (now - n.d.getTime()) < 8 * 3600000)
     .sort((a, b) => b.d - a.d).slice(0, 60);
   if (!items.length) {
-    // фолбек на останній вдалий кеш фідів (до 6 год)
     try {
       const cache = JSON.parse(localStorage.getItem('ib_news_cache') || 'null');
       if (cache && now - cache.ts < 6 * 3600000 && (cache.items || []).length) {
-        items = cache.items; ibNewsState.stale = true;
+        items = cache.items.map(n => ({ src: n.src, title: n.title, d: new Date(n.d), score: n.score }));
+        ibNewsState.stale = true; ibNewsState.cacheTs = cache.ts;
       }
-    } catch(e) {}
+    } catch (e) {}
   } else {
     ibNewsState.stale = false;
-    try { localStorage.setItem('ib_news_cache', JSON.stringify({ ts: now, items: items.slice(0, 30).map(n => ({ src: n.src, title: n.title, d: n.d.toISOString(), score: n.score })) })); } catch(e) {}
+    try { localStorage.setItem('ib_news_cache', JSON.stringify({ ts: now, items: items.slice(0, 30).map(n => ({ src: n.src, title: n.title, d: n.d.toISOString(), score: n.score })) })); } catch (e) {}
   }
   ibNewsState.items = items;
-  // вага: свіжіші — сильніші; тиск = сума (score × вага) нормована
   let raw = 0, breaking = [];
   ibNewsState.items.forEach(n => {
     const ageH = (now - n.d.getTime()) / 3600000;
     const wgt = Math.max(0.15, 1 - ageH / 8);
     raw += n.score * wgt;
     if (/breaking|just in|urgent/i.test(n.title)) breaking.push(n);
-    if (/\$[0-9.,]+\s?(b|billion|m|million)\b/i.test(n.title) && /mov|transfer|transfer|withdraw|deposit|buy|sell/i.test(n.title)) n.whaleNews = true;
+    if (/\$[0-9.,]+\s?(b|billion|m|million)\b/i.test(n.title) && /mov|transfer|withdraw|deposit|buy|sell/i.test(n.title)) n.whaleNews = true;
   });
   ibNewsState.pressure = Math.max(-100, Math.min(100, Math.round(raw * 9)));
   ibNewsState.breaking = breaking;
@@ -1681,16 +1790,37 @@ function ibRenderNews() {
   const meter = document.getElementById('newsFill');
   const num = document.getElementById('newsNum');
   const list = document.getElementById('newsList');
+  const src = document.getElementById('newsSrc');
   if (!meter || !list) return;
   const p = ibNewsState.pressure;
   meter.style.width = (50 + p / 2) + '%';
   meter.style.background = p > 20 ? '#0f0' : p < -20 ? '#f0f' : '#ffa500';
   num.textContent = (p > 0 ? '+' : '') + p;
   num.style.color = p > 20 ? '#0f0' : p < -20 ? '#f0f' : '#ffa500';
-  const verdict = p > 45 ? 'БИЧИЙ НОВИННИЙ ПОТІК — топ-новини заливають оптимізм' :
-    p > 20 ? 'помірно бичачий фон' :
-    p < -45 ? 'ВЕДМЖИЙ НОВИННИЙ ШТОРМ — негатив домінує, ризик панічних продажів' :
-    p < -20 ? 'помірно ведмежий фон' : 'новинний фон нейтральний';
+
+  // Статус кожного джерела: працює чи заблоковане — видно одразу
+  const names = Object.keys(ibNewsState.byFeed);
+  if (src && names.length) {
+    const okCnt = names.filter(k => ibNewsState.byFeed[k].ok > 0).length;
+    const chips = names.map(k => {
+      const st = ibNewsState.byFeed[k];
+      const col = st.ok > 0 ? '#0f0' : '#f56';
+      return '<span style="color:' + col + '; margin-right:10px;">' + k + (st.ok > 0 ? ' ✓' + st.ok : ' ✗') + '</span>';
+    }).join('');
+    if (okCnt === 0) {
+      src.innerHTML = chips + '<div style="color:#f56; margin-top:6px;">⚠ ВСІ НОВИННІ КАНАЛИ НЕДУСТУПНІ з цього браузера/мережі (мертві публічні CORS-проксі або фільтр провайдера). Рекомендую: іншу мережу (мобільний інтернет) або VPN — модуль підхопить дані автоматично.</div>';
+    } else {
+      src.innerHTML = chips + '<span style="color:#8ab;">— ✓ = джерело працює (N заголовків за 8 год)</span>';
+    }
+  }
+
+  const anyChannelOk = Object.keys(ibNewsState.byFeed).some(k => ibNewsState.byFeed[k].ok > 0);
+  const verdict = ibNewsState.items.length === 0
+    ? (anyChannelOk ? 'свіжих заголовків немає — інформаційний фон спокійний' : 'ДАНИХ НЕМАЄ — канали заблоковані (див. статус вище)')
+    : p > 45 ? 'БИЧИЙ НОВИННИЙ ПОТІК — топ-новини заливають оптимізм' :
+      p > 20 ? 'помірно бичачий фон' :
+      p < -45 ? 'ВЕДМЖИЙ НОВИННИЙ ШТОРМ — негатив домінує, ризик панічних продажів' :
+      p < -20 ? 'помірно ведмежий фон' : 'новинний фон нейтральний';
   const items = ibNewsState.items.slice(0, 9).map(n => {
     const hh = n.d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
     let badges = '';
@@ -1700,12 +1830,17 @@ function ibRenderNews() {
     if (n.whaleNews) badges += '<span class="n-badge whale">WHALE</span>';
     return '<div class="news-item"><span class="ns">' + hh + ' ' + n.src.toUpperCase() + '</span>' + badges + '<a href="#" onclick="return false;" title="' + n.title.replace(/"/g, '') + '">' + n.title + '</a></div>';
   }).join('');
-  list.innerHTML = (items || '⏳ Фіди ще завантажуються або недоступні через проксі...') +
-    '<div style="font-size:11px; color:#8ab; margin-top:8px;">Вердикт моделі: <b>' + verdict + '</b> • Опрацьовано заголовків: ' + ibNewsState.items.length + ' • Оновлено: ' + (ibNewsState.lastFetch ? new Date(ibNewsState.lastFetch).toLocaleTimeString('uk-UA') : '—') + '</div>';
+  list.innerHTML = (items || (anyChannelOk ? '⏳ Свіжих заголовків поки немає...' : '⏳ Канали новин перевіряються...')) +
+    '<div style="font-size:11px; color:#8ab; margin-top:8px;">Вердикт моделі: <b>' + verdict + '</b>' +
+    (ibNewsState.stale ? ' • <span style="color:#ffa500;">показано кеш від ' + new Date(ibNewsState.cacheTs || Date.now()).toLocaleTimeString('uk-UA') + ' (застарілий)</span>' : '') +
+    ' • Опрацьовано заголовків: ' + ibNewsState.items.length + ' • Оновлено: ' + (ibNewsState.lastFetch ? new Date(ibNewsState.lastFetch).toLocaleTimeString('uk-UA') : '—') + '</div>';
 }
 
+const ibNewsChan = (() => { try { return JSON.parse(localStorage.getItem('ib_news_chan') || '{}'); } catch (e) { return {}; } })();
 ibFetchNews();
 setInterval(ibFetchNews, 180000);
+// повторна спроба через 45 с, якщо перший цикл весь провалився (проксі могли тимчасово віддати 429)
+setTimeout(() => { if (!Object.keys(ibNewsState.byFeed).some(k => ibNewsState.byFeed[k].ok > 0)) ibFetchNews(); }, 45000);
 window.__ibNews = ibNewsState;
 
 /* ==============================================
