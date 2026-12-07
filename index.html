@@ -186,6 +186,112 @@ canvas {position:fixed; inset:0; z-index:0;}
 
 #footer {font-size:10px; opacity:0.3; margin:40px 0; font-family:'Space Grotesk', sans-serif;}
 @keyframes pulse { 0% {opacity:1;} 50% {opacity:0.4;} 100% {opacity:1;} }
+/* ===== V5: СИТУАЦІЙНИЙ ЦЕНТР + МОДУЛІ ===== */
+.ib-section-sub { width:90%; max-width:900px; text-align:left; font-size:12.5px; color:#8fb8c8; margin:2px 0 14px 0; letter-spacing:0.5px; }
+
+.standup {
+  width:90%; max-width:900px; text-align:left;
+  background:linear-gradient(135deg, rgba(0,40,60,0.55), rgba(0,10,20,0.8));
+  border:1px solid rgba(0,255,255,0.35); border-left:5px solid #0ff;
+  padding:16px 18px; margin:4px 0 16px 0; backdrop-filter:blur(5px);
+}
+.standup .su-line { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; font-size:13px; color:#d1f2ff; }
+.standup .su-line b { color:#fff; }
+.su-chip { padding:4px 10px; border-radius:4px; border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.04); font-size:12px; }
+.su-chip.long { border-color:#0f0; color:#0f0; }
+.su-chip.short { border-color:#f0f; color:#f0f; }
+.su-chip.wait { border-color:#ffa500; color:#ffa500; }
+
+.combined-risk { display:flex; align-items:center; gap:14px; margin-top:14px; }
+.cr-bar { flex:1; height:14px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:8px; overflow:hidden; position:relative; }
+.cr-fill { height:100%; width:0%; transition:width 1s ease, background 1s ease; border-radius:8px; }
+.cr-num { font-family:'Cinzel',serif; font-size:20px; font-weight:bold; color:#fff; min-width:52px; text-align:right; text-shadow:0 0 12px rgba(255,255,255,0.4); }
+.cr-label { font-size:11px; color:#9fe7ff; letter-spacing:1px; margin-top:4px; }
+
+.action-list { margin-top:14px; border-top:1px dashed rgba(0,255,255,0.3); padding-top:12px; }
+.action-list .ac-title { font-size:11px; letter-spacing:1px; color:#f0f; margin-bottom:8px; }
+.action-item { font-size:13px; color:#e6f7ff; padding:5px 0 5px 18px; position:relative; line-height:1.5; }
+.action-item::before { content:"▸"; position:absolute; left:0; color:#0ff; }
+
+/* Таймлайн подій */
+.event-timeline { width:90%; max-width:900px; margin:6px 0 18px 0; }
+.event-card {
+  display:flex; gap:14px; align-items:flex-start; text-align:left;
+  background:rgba(0,0,0,0.55); border:1px solid rgba(0,255,255,0.15);
+  border-left:4px solid #555; padding:12px 14px; margin-bottom:8px;
+}
+.event-card.ev-high { border-left-color:#f0f; }
+.event-card.ev-med  { border-left-color:#ffa500; }
+.event-card.ev-low  { border-left-color:#3a8ba0; }
+.ev-time { min-width:92px; font-family:'Cinzel',serif; font-size:15px; color:#0ff; }
+.ev-time small { display:block; font-family:'Space Grotesk',sans-serif; font-size:10px; color:#7aa; letter-spacing:1px; margin-top:2px; }
+.ev-body { flex:1; }
+.ev-title { font-size:13.5px; color:#fff; font-weight:bold; }
+.ev-title .imp { font-size:10px; padding:2px 6px; border-radius:3px; margin-left:8px; vertical-align:middle; letter-spacing:1px; }
+.imp.high { background:rgba(255,0,255,0.15); color:#f0f; border:1px solid rgba(255,0,255,0.4); }
+.imp.med  { background:rgba(255,165,0,0.15); color:#ffa500; border:1px solid rgba(255,165,0,0.4); }
+.imp.low  { background:rgba(58,139,160,0.2); color:#6bc; border:1px solid rgba(58,139,160,0.5); }
+.ev-meta { font-size:11.5px; color:#9bb; margin-top:4px; }
+.ev-risk { min-width:130px; text-align:right; }
+.ev-risk .rk { font-family:'Cinzel',serif; font-size:17px; font-weight:bold; }
+.ev-risk small { display:block; font-size:9.5px; color:#789; letter-spacing:1px; }
+.ev-warn { font-size:12px; color:#ffd280; margin-top:6px; border-top:1px dashed rgba(255,165,0,0.3); padding-top:6px; }
+
+/* Кит-радар */
+.whale-status { font-size:11.5px; color:#8ab; margin:6px 0 12px 2px; }
+.whale-alert-item { padding:8px 12px; margin-bottom:6px; border-left:3px solid #0f0; background:rgba(0,255,0,0.05); font-size:12.5px; color:#e6f7ff; }
+.whale-alert-item.major { border-left-color:#f0f; background:rgba(255,0,255,0.06); }
+.whale-alert-item.mid { border-left-color:#ffa500; background:rgba(255,165,0,0.06); }
+.whale-alert-item .wa-time { color:#789; font-size:10.5px; margin-left:6px; }
+.badge-out { color:#ff8080; font-weight:bold; }
+.badge-in  { color:#7fd67f; font-weight:bold; }
+.whale-tag { font-size:10px; padding:1px 6px; border:1px solid rgba(255,255,255,0.25); border-radius:3px; color:#bcd; margin-right:6px; }
+
+/* Новини */
+.news-meter-wrap { margin:8px 0 16px 0; }
+.nm-scale { display:flex; justify-content:space-between; font-size:10px; color:#789; letter-spacing:1px; margin-top:3px; }
+.news-item { text-align:left; padding:9px 12px; border-bottom:1px solid rgba(255,255,255,0.06); font-size:12.5px; }
+.news-item a { color:#cdeeff; text-decoration:none; }
+.news-item a:hover { color:#0ff; }
+.news-item .ns { font-size:10px; color:#789; letter-spacing:1px; margin-right:8px; }
+.n-badge { font-size:9.5px; padding:1px 6px; border-radius:3px; margin-right:8px; letter-spacing:1px; }
+.n-badge.bull { background:rgba(0,255,0,0.12); color:#0f0; border:1px solid rgba(0,255,0,0.3); }
+.n-badge.bear { background:rgba(255,0,80,0.14); color:#f56; border:1px solid rgba(255,0,80,0.35); }
+.n-badge.brk  { background:rgba(255,0,255,0.14); color:#f0f; border:1px solid rgba(255,0,255,0.4); animation:pulse 1.5s infinite; }
+.n-badge.whale { background:rgba(255,165,0,0.14); color:#ffa500; border:1px solid rgba(255,165,0,0.35); }
+
+/* Плечі */
+.lev-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; width:100%; }
+.lev-card { background:rgba(0,0,0,0.5); border:1px solid rgba(0,255,255,0.15); padding:12px 14px; text-align:left; }
+.lev-card .lv-sym { font-family:'Cinzel',serif; color:#0ff; font-size:15px; }
+.lev-card .lv-row { display:flex; justify-content:space-between; font-size:12px; color:#cde; margin-top:6px; }
+.lev-card .lv-state { margin-top:8px; font-size:11.5px; }
+
+/* Тости і звук */
+#ibToasts { position:fixed; top:12px; right:12px; z-index:9999; display:flex; flex-direction:column; gap:8px; max-width:360px; }
+.ib-toast { background:rgba(5,8,12,0.95); border:1px solid #0ff; border-left:4px solid #0ff; color:#dff; padding:10px 14px; font-size:12.5px; text-align:left; opacity:0; transform:translateX(30px); transition:all 0.4s; }
+.ib-toast.show { opacity:1; transform:none; }
+.ib-toast.crit { border-color:#f0f; border-left-color:#f0f; color:#fdf; }
+.ib-toast.warn { border-color:#ffa500; border-left-color:#ffa500; color:#ffd9a0; }
+.ib-toast .tt { font-weight:bold; margin-bottom:4px; letter-spacing:1px; font-size:11px; }
+
+#ibSettingsBtn { position:fixed; top:10px; right:12px; z-index:9998; background:rgba(0,10,20,0.85); border:1px solid rgba(0,255,255,0.4); color:#0ff; padding:6px 12px; font-family:'Space Grotesk',sans-serif; font-size:12px; cursor:pointer; letter-spacing:1px; }
+#ibSettingsBtn:hover { box-shadow:0 0 12px rgba(0,255,255,0.4); }
+
+#ibModal { position:fixed; inset:0; z-index:10000; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.75); backdrop-filter:blur(3px); }
+#ibModal.open { display:flex; }
+.ib-modal-box { width:92%; max-width:480px; background:#050a10; border:1px solid rgba(0,255,255,0.5); padding:22px; text-align:left; }
+.ib-modal-box h3 { font-family:'Cinzel',serif; color:#0ff; margin-bottom:6px; font-size:17px; }
+.ib-modal-box p.note { font-size:11px; color:#8ab; margin-bottom:14px; line-height:1.5; }
+.ib-field { margin-bottom:12px; }
+.ib-field label { display:block; font-size:11px; color:#9fe7ff; letter-spacing:1px; margin-bottom:4px; }
+.ib-field input[type=text] { width:100%; background:#020508; border:1px solid rgba(0,255,255,0.3); color:#cdeeff; padding:8px 10px; font-family:'Space Grotesk',sans-serif; font-size:13px; }
+.ib-check { display:flex; align-items:center; gap:8px; font-size:13px; color:#cdeeff; margin:10px 0; }
+.ib-btns { display:flex; gap:10px; margin-top:16px; }
+.ib-btn { flex:1; padding:9px 0; background:rgba(0,255,255,0.12); border:1px solid #0ff; color:#0ff; font-family:'Space Grotesk',sans-serif; letter-spacing:1px; cursor:pointer; font-size:13px; }
+.ib-btn.ghost { background:transparent; border-color:rgba(255,255,255,0.25); color:#abc; }
+.ib-btn.danger { background:rgba(255,0,0,0.08); border-color:rgba(255,80,80,0.5); color:#f88; }
+
 </style>
 </head>
 <body>
@@ -404,6 +510,78 @@ canvas {position:fixed; inset:0; z-index:0;}
     </div>
   </div>
 
+  <!-- ===== VII. СИТУАЦІЙНИЙ ЦЕНТР ===== -->
+  <div class="category-header category-header-pink" style="border-bottom:2px solid rgba(255,255,0,0.5); color:#ff0; text-shadow:0 0 15px rgba(255,255,0,0.5); margin-top:50px;">VII. СИТУАЦІЙНИЙ ЦЕНТР • ПРЕДУПРЕДЖЕННЯ</div>
+  <div class="ib-section-sub">Об'єднує сигнал, економічний календар, китів, новини та плечі в один оперативний висновок: що може вдарити по твоїй позиції найближчими годинами.</div>
+  <div class="standup" id="ibStandup">
+    <div class="su-line" id="ibStandupLine"><span class="su-chip wait">Синхронізація модулів...</span></div>
+    <div class="combined-risk">
+      <div class="cr-bar"><div class="cr-fill" id="ibCrFill" style="width:0%; background:#0f0;"></div></div>
+      <div class="cr-num" id="ibCrNum">--</div>
+    </div>
+    <div class="cr-label" id="ibCrLabel">СУКУПНИЙ РИЗИК ДЛЯ ПОЗИЦІЇ (48 ГОД)</div>
+    <div class="action-list" id="ibActions"></div>
+  </div>
+  <div class="event-timeline" id="ibEvents"><div class="alert-matrix" style="width:100%"><div class="alert-box bg-info">⏳ Завантажую економічний календар ForexFactory...</div></div></div>
+
+  <!-- ===== VIII. WHALE RADAR ===== -->
+  <div class="category-header" style="border-bottom:2px solid rgba(255,165,0,0.5); color:#ffa500; text-shadow:0 0 15px rgba(255,165,0,0.5);">VIII. WHALE RADAR • 50 ГАМАНЦІВ</div>
+  <div class="ib-section-sub">Балансові дельти верифікованих гаманців: уряд США, біржові cold/hot, Tether Treasury, топ-анонімні кити. Рух на біржу = тиск на продаж; з біржі = акумуляція.</div>
+  <div class="alert-matrix" style="border-left:4px solid #ffa500;">
+    <div class="matrix-title" style="color:#ffa500;">ЖИВІ РУХИ КИТІВ</div>
+    <div class="whale-status" id="whaleStatus">⏳ Перший опитувальний цикл (до ~2 хв)...</div>
+    <div id="whaleAlerts" style="min-height:40px;"></div>
+    <div class="matrix-title" style="color:#ffa500; margin-top:18px;">МОНІТОРИНГОВІ ГАМАНЦІ</div>
+    <div id="whaleTable" style="font-size:12px; color:#bcd; margin-top:6px;">⏳ Завантаження...</div>
+  </div>
+
+  <!-- ===== IX. NEWS RADAR ===== -->
+  <div class="category-header" style="border-bottom:2px solid rgba(255,0,255,0.5); color:#f0f; text-shadow:0 0 15px rgba(255,0,255,0.5);">IX. NEWS RADAR • СЕНТИМЕНТ</div>
+  <div class="ib-section-sub">Моніторинг новинних фідів (Google News / Cointelegraph / Decrypt) з локальною сентимент-моделлю EN+UA: метр тиску, детектор BREAKING та кит-новин.</div>
+  <div class="alert-matrix ai-matrix" style="border-left:4px solid #f0f;">
+    <div class="matrix-title pink-title">НОВИННИЙ ТИСК НА РИНОК</div>
+    <div class="news-meter-wrap">
+      <div class="combined-risk" style="margin-top:0;">
+        <div class="cr-bar"><div class="cr-fill" id="newsFill" style="width:50%; background:#789;"></div></div>
+        <div class="cr-num" id="newsNum" style="min-width:64px;">--</div>
+      </div>
+      <div class="nm-scale"><span>ВЕДМЖИЙ -100</span><span>0</span><span>+100 БИЧИЙ</span></div>
+    </div>
+    <div id="newsList" style="margin-top:10px;">⏳ Завантажую новинні фіди...</div>
+  </div>
+
+  <!-- ===== X. LEVERAGE RADAR ===== -->
+  <div class="category-header" style="border-bottom:2px solid rgba(0,255,0,0.5); color:#0f0; text-shadow:0 0 15px rgba(0,255,0,0.5);">X. LEVERAGE RADAR • FUNDING + OI</div>
+  <div class="ib-section-sub">Funding Rate і Відкритий Інтерес (Binance Futures): перенаселені лонги перед падінням — класичний передвісник лонг-сквізу.</div>
+  <div class="alert-matrix" style="border-left:4px solid #0f0;">
+    <div class="matrix-title" style="color:#0f0;">СТАВКИ ФІНАНСУВАННЯ ТА ОТКРИТИЙ ІНТЕРЕС</div>
+    <div class="lev-grid" id="levGrid">⏳ Запит до Binance Futures API...</div>
+  </div>
+
+  <div id="ibToasts"></div>
+  <button id="ibSettingsBtn" title="API-ключі та сповіщення">НАЛАШТУВАННЯ</button>
+  <div id="ibModal">
+    <div class="ib-modal-box">
+      <h3>НАЛАШТУВАННЯ V5</h3>
+      <p class="note">Ключі зберігаються ЛИШЕ у localStorage твого браузера і використовуються для прямих запитів до відповідних сервісів. Без ключів усі модулі працюють на відкритих API.</p>
+      <div class="ib-field">
+        <label>WHALE-ALERT API KEY (безкоштовний план: 10 зап/хв — розширені лейбли великих переказів усіх мереж)</label>
+        <input type="text" id="setWhaleAlert" placeholder="опційно">
+      </div>
+      <div class="ib-field">
+        <label>ETHPLORER API KEY (freekey працює і без нього; власний ключ знімає обмеження)</label>
+        <input type="text" id="setEthplorer" placeholder="опційно">
+      </div>
+      <div class="ib-check"><input type="checkbox" id="setSound"> <span>Звуковий сигнал при критичних тривогах (вкл/викл)</span></div>
+      <div class="ib-check"><input type="checkbox" id="setToast" checked> <span>Тости-тривоги у кутку екрана</span></div>
+      <div class="ib-btns">
+        <button class="ib-btn" id="ibSaveSettings">ЗБЕРЕГТИ</button>
+        <button class="ib-btn danger" id="ibResetWhales">СКИНУТИ СНАПШОТ КИТІВ</button>
+        <button class="ib-btn ghost" id="ibCloseSettings">ЗАКРИТИ</button>
+      </div>
+    </div>
+  </div>
+
   <div id="footer">© IBONARIUM ECONOMY & RESONATOR CORE • UNIFIED DASHBOARD</div>
 </div>
 
@@ -547,8 +725,9 @@ async function loadCryptoEconomy() {
 
     const span = document.getElementById("systemState");
     let stateText = "Норма"; span.className="normalState";
-    if (fngIndex >= 80) {stateText="Екстремальний страх"; span.className="downState";}
+    if (fngIndex >= 80) {stateText="Екстремальна жадібність"; span.className="upState";}
     else if (fngIndex >= 60) {stateText="Середня жадібність"; span.className="upState";}
+    else if (fngIndex <= 20) {stateText="Екстремальний страх"; span.className="downState";}
     else if (fngIndex <= 40) {stateText="Ринок у страху"; span.className="downState";}
     if (parseFloat(cryptoVol) > 6){stateText+=" | Підвищена волатильність"; span.className="warning";}
     span.innerText = stateText;
@@ -578,14 +757,36 @@ loadCryptoEconomy(); setInterval(loadCryptoEconomy, 25000);
    3. РОБОТ-АНАЛІЗАТОР (RESONATOR AI)
    ============================================== */
 async function getYahooData(ticker) {
+  // v5: corsproxy.io тепер вимагає ключ — РЕЙС ланцюга паралельно: пряме → allorigins → cors.workers → codetabs → cors.eu.org
+  const target = 'https://query1.finance.yahoo.com/v8/finance/chart/' + ticker;
+  const chain = [
+    (u) => u,
+    (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+    (u) => 'https://test.cors.workers.dev/?' + u,
+    (u) => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
+    (u) => 'https://cors.eu.org/' + u
+  ];
+  const tasks = chain.map(async (wrap) => {
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), 6000);
+    try {
+      const r = await fetch(wrap(target), { signal: c.signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      const m = d.chart.result[0].meta;
+      const p = m.regularMarketPrice;
+      const prev = m.chartPreviousClose;
+      if (!p || !prev) throw new Error('bad payload');
+      return ((p - prev) / prev) * 100;
+    } finally { clearTimeout(t); }
+  });
   try {
-    const url = `https://corsproxy.io/?${encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/' + ticker)}`;
-    const r = await fetch(url);
-    const d = await r.json();
-    const p = d.chart.result[0].meta.regularMarketPrice;
-    const prev = d.chart.result[0].meta.chartPreviousClose;
-    return ((p - prev) / prev) * 100;
-  } catch(e) { return null; }
+    const v = await Promise.any(tasks);
+    try { localStorage.setItem('ib_yh_' + ticker, String(v)); } catch(e) {}
+    return v;
+  } catch(e) {
+    try { const cached = localStorage.getItem('ib_yh_' + ticker); if (cached !== null) return parseFloat(cached); } catch(e2) {}
+    return null;
+  }
 }
 
 async function runAutoAnalyzer() {
@@ -597,7 +798,11 @@ async function runAutoAnalyzer() {
 
     const btc = data["BTCUSDT"] || 0;
     const gold = data["PAXGUSDT"] || 0;
-    const dxyProxy = -(data["EURUSDT"] || 0); 
+    const dxyRealP = getYahooData('DX-Y.NYB');
+    const oilP = getYahooData('CL=F');
+    const copperP = getYahooData('HG=F');
+    const dxyReal = await dxyRealP;
+    const dxyProxy = (dxyReal !== null) ? dxyReal : -((data["EURUSDT"] || 0) * 0.576); 
     const eth = data["ETHUSDT"] || 0;
     const sol = data["SOLUSDT"] || 0;
     const doge = data["DOGEUSDT"] || 0;
@@ -611,8 +816,8 @@ async function runAutoAnalyzer() {
     document.getElementById("algo-risk").innerHTML = riskHtml;
 
     // --- МОДУЛЬ 2: ІНФЛЯЦІЯ ---
-    const oilChange = await getYahooData('CL=F');
-    const copperChange = await getYahooData('HG=F');
+    const oilChange = await oilP;
+    const copperChange = await copperP;
     const oilVal = oilChange !== null ? oilChange : 0;
     const copperVal = copperChange !== null ? copperChange : 0;
 
@@ -683,7 +888,7 @@ async function runAutoAnalyzer() {
         🟢 СИГНАЛ: LONG (ЛОНГ)<br><span style="font-weight:normal; font-size:14px;">Ринок демонструє силу та впевненість. Розумні гроші заходять в активи.</span>
       </div>
       <div class="report-c"><span class="head" style="color:#0f0;">ЗВЕРНІТЬ УВАГУ:</span> DXY ($DXY) не створює тиску, а ліквідність активно заливається в цифрові активи. Інституційний фон сприятливий для відкриття та утримання лонгових (Бичих) позицій по Біткоїну.</div>
-      <div class="report-p"><span class="head" style="color:#0ff;">ПРОГНОЗ + АНАЛІТИКА:</span> Очікується пробиття найближчих ключових опорів вгору. Стоп-лосс рекомендується розмістити під рівнем останнього проторгованого дна. Слідкуйте за об'ємами — якщо ріст перестане підтримуватися об'ємами на годинних свічках, це пастка.</div>
+      <div class="report-p"><span class="head" style="color:#0ff;">ПРОГНОЗ + АНАЛІТИКА:</span> Очікується пробиття найближчих ключових опорів вгору. Стоп-лосс рекомендується розмістити під рівнем останнього проторгованого дна. Слідкуйте за об'ємами — якщо ріст перестане підтримуватися об'ємами на годинних свічках, це пастка.</div>${window.__ibEventOverlay||""}
       `;
     } else if (tradeScore <= -3 || btc <= -2 || dxyProxy >= 0.8) {
       // SHORT
@@ -692,7 +897,7 @@ async function runAutoAnalyzer() {
         🔴 СИГНАЛ: SHORT (ШОРТ / ХЕДЖ)<br><span style="font-weight:normal; font-size:14px;">Жорсткий тиск на ризикові активи. Триває корекція або спадний тренд.</span>
       </div>
       <div class="report-c"><span class="head" style="color:#f00;">ЗВЕРНІТЬ УВАГУ:</span> Долар стрімко зростає або інфляційні маркери дуже напружені. Спостерігається вихід капіталу з Біткоїна в захисні активи (фіат). Ринок мегавразливий до каскадних ліквідацій лонгів.</div>
-      <div class="report-p"><span class="head" style="color:#0ff;">ПРОГНОЗ + АНАЛІТИКА:</span> Ймовірність тестування нижніх рівнів підтримки надзвичайно висока. Якщо відкриваєте шорт — ставте короткий стоп за найближчу зону консолідації зверху. Будьте готові до 'відскоків мертвої кішки' (маніпуляції).</div>
+      <div class="report-p"><span class="head" style="color:#0ff;">ПРОГНОЗ + АНАЛІТИКА:</span> Ймовірність тестування нижніх рівнів підтримки надзвичайно висока. Якщо відкриваєте шорт — ставте короткий стоп за найближчу зону консолідації зверху. Будьте готові до 'відскоків мертвої кішки' (маніпуляції).</div>${window.__ibEventOverlay||""}
       `;
     } else {
       // WAIT
@@ -701,10 +906,13 @@ async function runAutoAnalyzer() {
         ⚠️ СИГНАЛ: WAIT (НЕ В УГОДІ / БОКОВИК)<br><span style="font-weight:normal; font-size:14px;">Ситуація абсолютно невизначена. Ліквідність балансує в діапазоні.</span>
       </div>
       <div class="report-c"><span class="head" style="color:#ffa500;">ЗВЕРНІТЬ УВАГУ:</span> Індикатори не показують чіткої переваги ні биків, ні ведмедів. Торгівля в такій зоні ('піла') несе підвищений ризик вибивання стопів в обидві сторони. Найкраща позиція зараз — сидіти на паркані (поза ринком).</div>
-      <div class="report-p"><span class="head" style="color:#0ff;">ПРОГНОЗ + АНАЛІТИКА:</span> Рекомендація: розглядати лонг тільки при імпульсному закріпленні вище поточного діапазону опори; розглядати шорт тільки при пробитті нижньої підтримки. Чекаємо на вихід китів з великим об'ємом для формування істинного тренду.</div>
+      <div class="report-p"><span class="head" style="color:#0ff;">ПРОГНОЗ + АНАЛІТИКА:</span> Рекомендація: розглядати лонг тільки при імпульсному закріпленні вище поточного діапазону опори; розглядати шорт тільки при пробитті нижньої підтримки. Чекаємо на вихід китів з великим об'ємом для формування істинного тренду.</div>${window.__ibEventOverlay||""}
       `;
     }
     
+    const tradeDirGuess = tradeHtml.includes("СИГНАЛ: LONG") ? "LONG" : (tradeHtml.includes("СИГНАЛ: SHORT") ? "SHORT" : "WAIT");
+    window.__ibTrade = { dir: tradeDirGuess, score: tradeScore };
+    if (typeof ibRenderCenter === "function") { try { ibRenderCenter(); } catch(e) {} }
     document.getElementById("trade-signal").innerHTML = tradeHtml;
 
   } catch (error) {
@@ -713,6 +921,799 @@ async function runAutoAnalyzer() {
   }
 }
 runAutoAnalyzer(); setInterval(runAutoAnalyzer, 30000);
+
+/* ==============================================
+   5. V5 CORE: ПРОКСІ-ЛАНЦЮГ, КЛЮЧІ, ТОСТИ, ЗВУК
+   ============================================== */
+const IB = {
+  keys: (() => { try { return JSON.parse(localStorage.getItem('ib_keys') || '{}'); } catch(e) { return {}; } })(),
+  proxyIdx: parseInt(localStorage.getItem('ib_proxy') || '0'),
+  soundOn: localStorage.getItem('ib_sound') === '1',
+  toastOn: localStorage.getItem('ib_toast') !== '0',
+  save() { localStorage.setItem('ib_keys', JSON.stringify(this.keys)); localStorage.setItem('ib_proxy', String(this.proxyIdx)); localStorage.setItem('ib_sound', this.soundOn ? '1':'0'); localStorage.setItem('ib_toast', this.toastOn ? '1':'0'); }
+};
+
+const PROXIES = [
+  u => u,
+  u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+  u => 'https://test.cors.workers.dev/?' + u,
+  u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
+  u => 'https://cors.eu.org/' + u
+];
+
+async function timedFetch(url, ms, opts) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms || 9000);
+  try { return await fetch(url, Object.assign({ signal: c.signal }, opts || {})); } finally { clearTimeout(t); }
+}
+
+// Розумний fetch: РЕЙС усіх каналів паралельно (пряме + 4 проксі), переможець запам'ятовується
+async function smartFetch(url, type) {
+  const tasks = PROXIES.map(async wrap => {
+    const r = await timedFetch(wrap(url), 8000);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const out = (type === 'text') ? await r.text() : await r.json();
+    return { out, idx: PROXIES.indexOf(wrap) };
+  });
+  try {
+    const winner = await Promise.any(tasks);
+    IB.proxyIdx = winner.idx; IB.save();
+    return winner.out;
+  } catch(e) { throw new Error('smartFetch: всі канали недоступні'); }
+}
+
+function ibToast(kind, title, msg, ms) {
+  if (!IB.toastOn) return;
+  const box = document.getElementById('ibToasts');
+  if (!box) return;
+  const d = document.createElement('div');
+  d.className = 'ib-toast ' + kind;
+  d.innerHTML = '<div class="tt">' + title + '</div><div>' + msg + '</div>';
+  box.appendChild(d);
+  requestAnimationFrame(() => d.classList.add('show'));
+  setTimeout(() => { d.classList.remove('show'); setTimeout(() => d.remove(), 500); }, ms || 9000);
+}
+
+let ibAudioCtx = null;
+function ibBeep(pattern) {
+  if (!IB.soundOn) return;
+  try {
+    ibAudioCtx = ibAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const seq = pattern || [880, 660, 880];
+    let t = ibAudioCtx.currentTime;
+    seq.forEach(f => {
+      const o = ibAudioCtx.createOscillator(), g = ibAudioCtx.createGain();
+      o.frequency.value = f; o.type = 'sine';
+      g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.connect(g); g.connect(ibAudioCtx.destination);
+      o.start(t); o.stop(t + 0.24); t += 0.28;
+    });
+  } catch(e) {}
+}
+
+let ibFlashTimer = null;
+function ibTitleFlash(text, times) {
+  if (ibFlashTimer) return;
+  const orig = 'Ibonarium • Global Economy & Resonator Core';
+  let n = times || 16, on = false;
+  ibFlashTimer = setInterval(() => {
+    document.title = on ? ('>> ' + text) : ('   ' + orig);
+    on = !on;
+    if (--n <= 0) { clearInterval(ibFlashTimer); ibFlashTimer = null; document.title = orig; }
+  }, 1100);
+}
+
+const ibSeenAlerts = {};
+function ibDedupe(key, ttlMs) {
+  const now = Date.now();
+  if (ibSeenAlerts[key] && now - ibSeenAlerts[key] < (ttlMs || 1800000)) return false;
+  ibSeenAlerts[key] = now;
+  return true;
+}
+
+function ibSettingsInit() {
+  const btn = document.getElementById('ibSettingsBtn');
+  const modal = document.getElementById('ibModal');
+  if (!btn || !modal) return;
+  btn.onclick = () => {
+    document.getElementById('setWhaleAlert').value = IB.keys.whaleAlert || '';
+    document.getElementById('setEthplorer').value = IB.keys.ethplorer || '';
+    document.getElementById('setSound').checked = IB.soundOn;
+    document.getElementById('setToast').checked = IB.toastOn;
+    modal.classList.add('open');
+  };
+  document.getElementById('ibCloseSettings').onclick = () => modal.classList.remove('open');
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.getElementById('ibSaveSettings').onclick = () => {
+    IB.keys.whaleAlert = document.getElementById('setWhaleAlert').value.trim();
+    IB.keys.ethplorer = document.getElementById('setEthplorer').value.trim();
+    const wasOn = IB.soundOn;
+    IB.soundOn = document.getElementById('setSound').checked;
+    IB.toastOn = document.getElementById('setToast').checked;
+    IB.save();
+    modal.classList.remove('open');
+    if (IB.soundOn && !wasOn) ibBeep([880, 1170, 880]);
+    ibToast('info', 'V5', 'Налаштування збережено.');
+  };
+  document.getElementById('ibResetWhales').onclick = () => {
+    localStorage.removeItem('ib_whale_snap');
+    localStorage.removeItem('ib_whale_alerts');
+    ibToast('warn', 'WHALE RADAR', 'Снапшот balances скинуто; наступний цикл не дає хибних дельт.');
+    modal.classList.remove('open');
+  };
+}
+
+// USD-ціни для конвертації дельт китів
+const ibPrices = { BTC: 0, ETH: 0 };
+async function ibRefreshPrices() {
+  try {
+    const r = await fetch('https://api.binance.com/api/v3/ticker/price?symbols=["BTCUSDT","ETHUSDT"]');
+    const d = await r.json();
+    d.forEach(x => { if (x.symbol === 'BTCUSDT') ibPrices.BTC = parseFloat(x.price); if (x.symbol === 'ETHUSDT') ibPrices.ETH = parseFloat(x.price); });
+  } catch(e) {}
+}
+
+function ibFmtUsd(v) {
+  if (!isFinite(v)) return '';
+  const abs = Math.abs(v);
+  if (abs >= 1e9) return (v / 1e9).toFixed(2) + ' млрд$';
+  if (abs >= 1e6) return (v / 1e6).toFixed(1) + ' млн$';
+  if (abs >= 1e3) return (v / 1e3).toFixed(0) + ' тис$';
+  return v.toFixed(0) + '$';
+}
+
+ibSettingsInit();
+ibRefreshPrices(); setInterval(ibRefreshPrices, 120000);
+
+/* ==============================================
+   6. V5 МОДУЛЬ A: СИТУАЦІЙНИЙ ЦЕНТР ПОДІЙ (КАЛЕНДАР)
+   ============================================== */
+const IB_EVENT_BASE = [
+  [/fomc statement|federal funds rate/i, 95, 'Рішення по ставці ФРС — найгарячіша подія для всього ризик-ринку'],
+  [/fomc press conference|presser/i, 92, 'Виступ голови ФРС після FOMC — некерована волатильність дрібними імпульсами'],
+  [/fomc economic projections/i, 85, 'Дот-плот ФРС: ревізія прогнозів ставок на роки вперед'],
+  [/cpi/i, 88, 'CPI — головний інфляційний маркер прямих впливів на ставку'],
+  [/non-farm|nonfarm payrolls|nfp/i, 82, 'NFP — ринок праці США, другий за вагою макро-тригер'],
+  [/powell|fed chair/i, 68, 'Виступ голови ФРС — ринок живе кожним словом щодо ставки'],
+  [/fomc member|fed member|fed's|fomc/i, 45, 'Коментар члена ФОМС'],
+  [/pce/i, 65, 'PCE — цільовий інфляційний індекс ФРС'],
+  [/ppi/i, 60, 'PPI — промислова інфляція'],
+  [/fomc minutes/i, 55, 'Протокол FOMC — деталі дискусії по ставці'],
+  [/gdp/i, 55, 'ВВП — темп економіки'],
+  [/retail sales/i, 55, 'Роздрібний продаж — пульс споживача'],
+  [/ism|pmi/i, 45, 'PMI — ділові індекси'],
+  [/jolts/i, 40, 'Вакансії JOLTS'],
+  [/unemployment|jobless/i, 42, 'Ринок праці: безробіття / заявки'],
+  [/crude|inventories/i, 20, 'Запаси нафти — вплив на енергетичну інфляцію'],
+  [/treasury|auction/i, 15, 'Аукціон Казначейства'],
+];
+function ibEventBase(title, impact) {
+  for (const [re, w, note] of IB_EVENT_BASE) if (re.test(title)) return { w, note };
+  const impMap = { High: 35, Medium: 15, Low: 5, Holiday: 0 };
+  return { w: impMap[impact] !== undefined ? impMap[impact] : 10, note: 'Регулярна статистика' };
+}
+function ibProximity(hoursTo) {
+  if (hoursTo > 24) return 0.45;
+  if (hoursTo > 12) return 0.65;
+  if (hoursTo > 6)  return 0.8;
+  if (hoursTo > 2)  return 0.95;
+  if (hoursTo > -1) return 1.0;
+  return 0.5; // щойно відбулося
+}
+function ibEventRisk(ev, tradeDir) {
+  const hoursTo = (ev.d.getTime() - Date.now()) / 3600000;
+  let r = ev.base * ibProximity(hoursTo);
+  if (tradeDir === 'LONG') r *= (ev.base >= 60 ? 1.15 : 1.05);
+  if (tradeDir === 'SHORT') r *= (ev.base >= 60 ? 0.9 : 1.0);
+  return Math.min(97, Math.round(r));
+}
+const ibEventsState = { all: [], fetched: 0 };
+
+async function ibFetchEvents() {
+  try {
+    const d = await smartFetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json');
+    const now = Date.now();
+    try { localStorage.setItem('ib_events_cache', JSON.stringify({ ts: now, raw: d })); } catch(e) {}
+    ibEventsState.cached = false;
+    ibBuildEvents(d, now);
+  } catch(e) {
+    // фолбек на останній вдалий кеш (до 24 год) — центр ніколи не залишається сліпим
+    let cache = null;
+    try { cache = JSON.parse(localStorage.getItem('ib_events_cache') || 'null'); } catch(e2) {}
+    if (cache && Date.now() - cache.ts < 24 * 3600000 && !ibEventsState.all.length) {
+      ibEventsState.cached = true;
+      ibBuildEvents(cache.raw, cache.ts);
+    } else if (!ibEventsState.all.length) {
+      const box = document.getElementById('ibEvents');
+      if (box) box.innerHTML = '<div class="alert-matrix" style="width:100%"><div class="alert-box bg-warning">⚠️ Календар ForexFactory недоступний через всі проксі (і кешу немає). Спроби повторюються щохвилини; оціни події вручну у віджеті календаря вище.</div></div>';
+    }
+    setTimeout(ibFetchEvents, 60000); // швидкий ретрай при падінні
+  }
+}
+
+function ibBuildEvents(raw, fetchTs) {
+  const now = Date.now();
+  ibEventsState.all = raw
+    .filter(e => e && e.date && e.impact !== 'Holiday')
+    .map(e => ({
+      title: e.title, country: e.country, impact: e.impact || 'Low',
+      forecast: e.forecast || '', previous: e.previous || '',
+      d: new Date(e.date)
+    }))
+    .filter(e => !isNaN(e.d.getTime()))
+    .map(e => { const b = ibEventBase(e.title, e.impact); e.base = b.w; e.note = b.note; return e; })
+    .sort((a, b) => a.d - b.d);
+  ibEventsState.fetched = fetchTs;
+  ibRenderEvents(window.__ibTrade ? window.__ibTrade.dir : 'WAIT');
+  if (typeof ibRenderCenter === 'function') { try { ibRenderCenter(); } catch(e) {} }
+}
+
+function ibRenderEvents(tradeDir) {
+  const box = document.getElementById('ibEvents');
+  if (!box) return;
+  const now = Date.now();
+  const upcoming = ibEventsState.all.filter(e => (e.d.getTime() - now) / 3600000 < 48 && (e.d.getTime() - now) > -2);
+  upcoming.forEach(e => { e.risk = ibEventRisk(e, tradeDir); });
+  const sorted = [...upcoming].sort((a, b) => b.risk - a.risk);
+  ibEventsState.top = sorted[0] || null;
+
+  if (!upcoming.length) {
+    box.innerHTML = '<div class="alert-matrix" style="width:100%"><div class="alert-box bg-success">🟢 НАЙБЛИЖНІ 48 ГОДИН БЕЗ ГАРЯЧИХ ПОДІЙ. Календар чистий: немає FOMC/CPI/NFP у вікні. Стратегічні рухи більше залежать від китів та новин (модулі нижче).</div></div>';
+    window.__ibEventOverlay = '';
+    return;
+  }
+
+  const impClass = { High: 'ev-high', Medium: 'ev-med', Low: 'ev-low' };
+  const impLabel = { High: 'HIGH', Medium: 'MED', Low: 'LOW' };
+  let html = upcoming.slice(0, 14).map(e => {
+    const h = e.d.toLocaleString('uk-UA', { timeZone: 'Europe/Kiev', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const mins = Math.round((e.d.getTime() - now) / 60000);
+    const when = mins > 0 ? (mins >= 1440 ? Math.round(mins/1440) + ' дн' : mins >= 60 ? Math.floor(mins/60) + ' год ' + (mins%60) + ' хв' : mins + ' хв') : 'пострип';
+    const rkColor = e.risk >= 70 ? '#f0f' : e.risk >= 40 ? '#ffa500' : '#0f0';
+    const warn = (e.risk >= 40 && mins > 0 && mins < 480 && (tradeDir === 'LONG' || tradeDir === 'SHORT'))
+      ? '<div class="ev-warn">⚠️ Позиція ' + tradeDir + ': оцінка ризику ' + e.risk + '%. Розглянь часткове закриття або підтяжку стопа до ' + e.d.toLocaleTimeString('uk-UA', {timeZone:'Europe/Kiev', hour:'2-digit', minute:'2-digit'}) + ' (Київ).</div>' : '';
+    return '<div class="event-card ' + (impClass[e.impact] || '') + '">' +
+      '<div class="ev-time">' + h + '<small>' + when.toUpperCase() + ' • ' + e.country + '</small></div>' +
+      '<div class="ev-body"><div class="ev-title">' + e.title + '<span class="imp ' + (e.impact === 'High' ? 'high' : e.impact === 'Medium' ? 'med' : 'low') + '">' + (impLabel[e.impact] || 'LOW') + '</span></div>' +
+      '<div class="ev-meta">Прогноз: <b>' + (e.forecast || '—') + '</b> • Попереднє: <b>' + (e.previous || '—') + '</b> • ' + e.note + '</div>' + warn + '</div>' +
+      '<div class="ev-risk"><span class="rk" style="color:' + rkColor + '">' + e.risk + '%</span><small>РИЗИК ' + (tradeDir === 'WAIT' ? 'ВОЛАТИЛЬНОСТІ' : 'ДЛЯ ' + tradeDir) + '</small></div></div>';
+  }).join('');
+  box.innerHTML = html;
+
+  // Оверлей у Trade Signal (миттєвий: не чекаємо наступного тика аналізатора)
+  const top = ibEventsState.top;
+  if (top && top.risk >= 40 && (top.d.getTime() - now) / 3600000 < 8 && (tradeDir === 'LONG' || tradeDir === 'SHORT')) {
+    window.__ibEventOverlay = '<div class="alert-box bg-warning" style="margin-top:14px;">⚠️ РИЗИК-ПОПЕРЕДЖЕННЯ КАЛЕНДАРЯ: "' + top.title + '" через ' + Math.max(1, Math.round((top.d.getTime() - now) / 60000)) + ' хв — оцінка ризику для ' + tradeDir + ': ' + top.risk + '%. Сигнал НЕ змінено, але тримати повний об\'єм через подію ризиковано.</div>';
+    const ts = document.getElementById('trade-signal');
+    if (ts && !ts.innerHTML.includes('РИЗИК-ПОПЕРЕДЖЕННЯ КАЛЕНДАРЯ')) ts.insertAdjacentHTML('beforeend', window.__ibEventOverlay);
+  } else window.__ibEventOverlay = '';
+}
+
+ibFetchEvents();
+setInterval(ibFetchEvents, 300000);
+setInterval(() => ibRenderEvents(window.__ibTrade ? window.__ibTrade.dir : 'WAIT'), 30000);
+
+/* ==============================================
+   7. V5 МОДУЛЬ B: WHALE RADAR (50 ГАМАНЦІВ)
+   Список верифіковано 2026-12-07: балансові запити +
+   офіційні теги Tronscan/Ethplorer/Arkham/новин.
+   ============================================== */
+const IB_WALLETS = [
+  // --- BTC (3) ---
+  { a:'bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97', ch:'btc', k:'btc', l:'Bitfinex Cold Wallet', src:'Arkham/bitinfocharts' },
+  { a:'bc1qa5wkgaew2dkv56kfvj49j0av5nml45x9ek9hz6', ch:'btc', k:'btc', l:'Уряд США (Silk Road)', src:'Arkham/DOJ' },
+  { a:'bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt', ch:'btc', k:'btc', l:'Уряд США (сейф хаку Bitfinex)', src:'Arkham/FBI' },
+  // --- ETH native (5) ---
+  { a:'0xF977814e90dA44bFA03b6295A0616a897441aceC', ch:'eth', k:'eth', l:'Binance 8 (Cold)', src:'Arkham' },
+  { a:'0x47ac0fb4f2d84898e4d9e7b4dab3c24507a6d503', ch:'eth', k:'eth', l:'Binance 2', src:'Etherscan' },
+  { a:'0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe', ch:'eth', k:'eth', l:'Ethereum Foundation', src:'Etherscan' },
+  { a:'0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045', ch:'eth', k:'eth', l:'Vitalik.eth', src:'ENS/etherscan' },
+  { a:'0x00000000219ab540356cBB839Cbe05303d7705Fa', ch:'eth', k:'eth', l:'Стейкінг-контракт ETH', src:'protocol', stake:true },
+  // --- USDT ERC-20 (20, топ Ethplorer) ---
+  { a:'0xf977814e90da44bfa03b6295a0616a897441acec', ch:'eth', k:'usdte', l:'Binance 8 (Cold) • USDT', src:'Ethplorer #1' },
+  { a:'0x47ac0fb4f2d84898e4d9e7b4dab3c24507a6d503', ch:'eth', k:'usdte', l:'Binance 2 • USDT', src:'Ethplorer #2' },
+  { a:'0x6c96de32cea08842dcc4058c14d3aaad7fa41dee', ch:'eth', k:'usdte', l:'Upbit • USDT', src:'Ethplorer #3' },
+  { a:'0x5754284f345afc66a98fbb0a0afe71e0f007b949', ch:'eth', k:'usdte', l:'Кит USDT #4', src:'Ethplorer' },
+  { a:'0x835678a611b28684005a5e2233695fb6cbbb0007', ch:'eth', k:'usdte', l:'Кит USDT #5', src:'Ethplorer' },
+  { a:'0x5a52e96bacdabb82fd05763e25335261b270efcb', ch:'eth', k:'usdte', l:'Кит USDT #6', src:'Ethplorer' },
+  { a:'0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c', ch:'eth', k:'usdte', l:'Кит USDT #7', src:'Ethplorer' },
+  { a:'0x23878914efe38d27c4d67ab83ed1b93a74d4086a', ch:'eth', k:'usdte', l:'Кит USDT #8', src:'Ethplorer' },
+  { a:'0x98adef6f2ac8572ec48965509d69a8dd5e8bba9d', ch:'eth', k:'usdte', l:'Кит USDT #9', src:'Ethplorer' },
+  { a:'0xc5451b523d5fffe1351337a221688a62806ad91a', ch:'eth', k:'usdte', l:'Кит USDT #10', src:'Ethplorer' },
+  { a:'0x42436286a9c8d63aafc2eebbca193064d68068f2', ch:'eth', k:'usdte', l:'Кит USDT #11', src:'Ethplorer' },
+  { a:'0x69a722f0b5da3af02b4a205d6f0c285f4ed8f396', ch:'eth', k:'usdte', l:'Кит USDT #12', src:'Ethplorer' },
+  { a:'0x65a0947ba5175359bb457d3b34491edf4cbf7997', ch:'eth', k:'usdte', l:'Кит USDT #13', src:'Ethplorer' },
+  { a:'0xcba38020cd7b6f51df6afaf507685add148f6ab6', ch:'eth', k:'usdte', l:'Кит USDT #14', src:'Ethplorer' },
+  { a:'0x5c52cc7c96bde8594e5b77d5b76d042cb5fae5f2', ch:'eth', k:'usdte', l:'Кит USDT #15', src:'Ethplorer' },
+  { a:'0xe9172daf64b05b26eb18f07ac8d6d723acb48f99', ch:'eth', k:'usdte', l:'Кит USDT #16', src:'Ethplorer' },
+  { a:'0x461249076b88189f8ac9418de28b365859e46bfd', ch:'eth', k:'usdte', l:'Кит USDT #17', src:'Ethplorer' },
+  { a:'0xa7c0d36c4698981fab42a7d8c783674c6fe2592d', ch:'eth', k:'usdte', l:'Кит USDT #18', src:'Ethplorer' },
+  { a:'0xb0a27099582833c0cb8c7a0565759ff145113d64', ch:'eth', k:'usdte', l:'Кит USDT #19', src:'Ethplorer' },
+  { a:'0xf833685f98eba1b99947d418c9512d27c8193b1a', ch:'eth', k:'usdte', l:'Кит USDT #20', src:'Ethplorer' },
+  // --- USDT TRC-20 (22, офіційні теги Tronscan) ---
+  { a:'TKHuVq1oKVruCGLvqVexFs6dawKv6fQgFs', ch:'tron', k:'usdtt', l:'Tether Treasury', src:'Tronscan #1' },
+  { a:'TJCo98saj6WND61g1uuKwJ9GMWMT9WkJFo', ch:'tron', k:'usdtt', l:'Binance 3', src:'Tronscan #2' },
+  { a:'TMauqkA78pfysSTn8jD1dvEUkjme2gEEdn', ch:'tron', k:'usdtt', l:'Кит TRON #3', src:'Tronscan' },
+  { a:'TRdfD4J3ddSMV5nu5hFDvwzQA4MLS3XdiV', ch:'tron', k:'usdtt', l:'Кит TRON #4', src:'Tronscan' },
+  { a:'TXFBqBbqJommqZf7BV8NNYzePh97UmJodJ', ch:'tron', k:'usdtt', l:'Bitfinex (TRON)', src:'Tronscan #5' },
+  { a:'TG5iBMQPrDzJJAUM8GMVBf1hRaJ1wvzsGi', ch:'tron', k:'usdtt', l:'Кит TRON #6', src:'Tronscan' },
+  { a:'TWd4WrZ9wn84f5x1hZhL4DHvk738ns5jwb', ch:'tron', k:'usdtt', l:'Binance-Cold 2 (TRON)', src:'Tronscan/Arkham' },
+  { a:'TUWAjsUGdGA6FeFeTqgWsqNNbLaoPzakGR', ch:'tron', k:'usdtt', l:'Кит TRON #8', src:'Tronscan' },
+  { a:'TPsMJ3BE9ixSQ7guFbVLZ4eou6SATBSqHH', ch:'tron', k:'usdtt', l:'Кит TRON #9', src:'Tronscan' },
+  { a:'TRSKhXD5qSekLUxfwYxR1zA5kwTLhke2Rx', ch:'tron', k:'usdtt', l:'Кит TRON #10', src:'Tronscan' },
+  { a:'TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81', ch:'tron', k:'usdtt', l:'Кит TRON #11', src:'Tronscan' },
+  { a:'TYQc5j8AA3dBh17oDGv1fH2pGswofV3ArP', ch:'tron', k:'usdtt', l:'Кит TRON #12', src:'Tronscan' },
+  { a:'THHiKCHNQKxrZiRy4rrqy5jitSP3nUvhJY', ch:'tron', k:'usdtt', l:'Кит TRON #13', src:'Tronscan' },
+  { a:'TTiDLWE6fZK8okMJv6ijg42yrH6W2pjSr9', ch:'tron', k:'usdtt', l:'Кит TRON #14', src:'Tronscan' },
+  { a:'TJTKCzQpsG19CSMYF9TPtxz6wSHPSyeKfa', ch:'tron', k:'usdtt', l:'Binance-Hot 12', src:'Tronscan #15' },
+  { a:'TFvuXyB7AhCV7jZcC9uukZDqrqCvsZQMJh', ch:'tron', k:'usdtt', l:'Кит TRON #16', src:'Tronscan' },
+  { a:'TTH75Z9rfRgzCLNDDYBaR2WjUvuSDRtSMg', ch:'tron', k:'usdtt', l:'Bybit Cold', src:'Tronscan #17' },
+  { a:'TFAxireFhrca32XpKaTwABbrNyxSrM6twe', ch:'tron', k:'usdtt', l:'Кит TRON #18', src:'Tronscan' },
+  { a:'TG2CMGxnTPgQ6V58kiKd7wbyN8ewtAmY76', ch:'tron', k:'usdtt', l:'Kraken: Hot Wallet', src:'Tronscan #19' },
+  { a:'TKhXDEshLkYEYfaPzvKfEj8zCztSqDNUw2', ch:'tron', k:'usdtt', l:'Кит TRON #20', src:'Tronscan' },
+  { a:'TCTogwNHDysu9peKtREQkRLsRe7oCFuLMm', ch:'tron', k:'usdtt', l:'Кит TRON #21', src:'Tronscan' },
+  { a:'TVjuTE3V5bMVdpfNhid8kD2v35T2k1u1Br', ch:'tron', k:'usdtt', l:'Кит TRON #22', src:'Tronscan' }
+];
+
+function ibWalletRole(w) {
+  if (w.stake) return 'stake';
+  const l = w.l.toLowerCase();
+  if (/hot|binance 3|binance 2|kraken/.test(l) && !/cold/.test(l)) return 'exchange';
+  if (/cold|treasury|уряд|сейф|foundation/.test(l)) return 'reserve';
+  return 'unknown';
+}
+
+const ibWhaleState = {
+  snap: (() => { try { return JSON.parse(localStorage.getItem('ib_whale_snap') || '{}'); } catch(e) { return {}; } })(),
+  alerts: (() => { try { return JSON.parse(localStorage.getItem('ib_whale_alerts') || '[]'); } catch(e) { return []; } })(),
+  polled: 0, lastCycle: 0, cursor: 0, chainCursor: { btc: 0, eth: 0, tron: 0 }
+};
+function ibWhaleSave() {
+  try {
+    localStorage.setItem('ib_whale_snap', JSON.stringify(ibWhaleState.snap));
+    localStorage.setItem('ib_whale_alerts', JSON.stringify(ibWhaleState.alerts.slice(0, 40)));
+  } catch(e) {}
+}
+async function ibTronBalance(addr) {
+  const d = await timedFetch('https://api.trongrid.io/v1/accounts/' + addr, 10000).then(r => r.json());
+  const acc = (d.data && d.data[0]) || null;
+  if (!acc) return 0;
+  const usdtList = acc.trc20 || [];
+  for (const t of usdtList) if (t['TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t'] !== undefined) return parseInt(t['TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t']) / 1e6;
+  return 0;
+}
+async function ibBtcBalance(addr) {
+  // РЕЙС mempool.space та blockstream.info паралельно (хто швидший), blockcypher як останній фолбек
+  const esplora = async host => {
+    const r = await timedFetch(host + '/api/address/' + addr, 8000);
+    const d = await r.json();
+    return (d.chain_stats.funded_txo_sum - d.chain_stats.spent_txo_sum) / 1e8;
+  };
+  try {
+    const v = await Promise.any([esplora('https://mempool.space'), esplora('https://blockstream.info')]);
+    return v;
+  } catch(e) {}
+  try {
+    const r = await timedFetch('https://api.blockcypher.com/v1/btc/main/addrs/' + addr + '/balance', 9000);
+    const d = await r.json();
+    return (d.final_balance || 0) / 1e8;
+  } catch(e) { return null; }
+}
+async function ibEthNative(addr) {
+  const body = JSON.stringify({ jsonrpc: '2.0', method: 'eth_getBalance', params: [addr, 'latest'], id: 1 });
+  const hosts = ['https://ethereum.publicnode.com', 'https://cloudflare-eth.com'];
+  for (const h of hosts) {
+    try {
+      const r = await timedFetch(h, 9000, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body });
+      const d = await r.json();
+      if (d && d.result) return parseInt(d.result, 16) / 1e18;
+    } catch(e) {}
+  }
+  return null;
+}
+async function ibEthUsdtAll() {
+  const key = IB.keys.ethplorer || 'freekey';
+  try {
+    const r = await timedFetch('https://api.ethplorer.io/getTopTokenHolders/0xdac17f958d2ee523a2206206994597c13d831ec7?apiKey=' + encodeURIComponent(key) + '&limit=40', 10000);
+    const d = await r.json();
+    const map = {};
+    (d.holders || []).forEach(h => { map[(h.address || '').toLowerCase()] = (h.balance || 0) / 1e6; });
+    return map;
+  } catch(e) { return null; }
+}
+
+function ibWhaleRecord(w, val, unit) {
+  // val — нове значення балансу (unit: BTC / ETH / USDT)
+  const key = w.k + ':' + w.a.toLowerCase();
+  const prev = ibWhaleState.snap[key];
+  ibWhaleState.snap[key] = { v: val, t: Date.now() };
+  ibWhaleState.polled++;
+  if (!w.stake && prev && prev.t < Date.now() - 60000) {
+    const delta = val - prev.v;
+    const usd = unit === 'BTC' ? delta * (ibPrices.BTC || 0) : unit === 'ETH' ? delta * (ibPrices.ETH || 0) : delta;
+    const major = unit === 'BTC' ? 100 : unit === 'ETH' ? 5000 : 50000000;
+    const mid = unit === 'BTC' ? 25 : unit === 'ETH' ? 1000 : 10000000;
+    if (Math.abs(usd) >= mid) {
+      const role = ibWalletRole(w);
+      let dir = '', cls = '';
+      if (role === 'exchange') { dir = delta > 0 ? 'приток НА БІРЖУ — тиск на продаж' : 'виведення З БІРЖІ — акумуляція'; cls = delta > 0 ? 'bear' : 'bull'; }
+      else if (role === 'reserve') { dir = delta < 0 ? 'розпакування РЕЗЕРВУ — тиск' : 'акумуляція у резерв'; cls = delta < 0 ? 'bear' : 'bull'; }
+      else { dir = 'переміщення без лейбла'; cls = 'neutral'; }
+      const item = {
+        t: Date.now(), a: w.a, l: w.l, ch: w.ch, unit,
+        delta, usd, role, cls,
+        major: Math.abs(usd) >= major,
+        txt: (delta > 0 ? '+' : '') + (Math.abs(delta) >= 1 ? delta.toLocaleString('en-US', {maximumFractionDigits: 2}) : delta.toFixed(4)) + ' ' + unit + ' (' + ibFmtUsd(usd) + ') → ' + dir
+      };
+      ibWhaleState.alerts.unshift(item);
+      if (ibWhaleState.alerts.length > 40) ibWhaleState.alerts.length = 40;
+      if (item.major) {
+        ibToast('crit', 'КІТ: ' + w.l, item.txt, 12000);
+        if (ibDedupe('w:' + w.a + ':' + Math.round(Date.now() / 600000), 600000)) ibBeep([520, 400, 520]);
+        ibTitleFlash('КІТ РУХАЄСЯ: ' + w.l, 12);
+      } else if (Math.abs(usd) >= mid * 3) {
+        ibToast('warn', 'Кіт: ' + w.l, item.txt, 8000);
+      }
+      ibWhaleSave();
+      ibRenderWhales();
+    }
+  }
+}
+
+async function ibWhaleCycleTick() {
+  const w = IB_WALLETS[ibWhaleState.cursor];
+  if (w) {
+    try {
+      if (w.k === 'btc') { const v = await ibBtcBalance(w.a); if (v !== null) ibWhaleRecord(w, v, 'BTC'); }
+      else if (w.k === 'eth') { const v = await ibEthNative(w.a); if (v !== null) ibWhaleRecord(w, v, 'ETH'); }
+      else if (w.k === 'usdtt') { const v = await ibTronBalance(w.a); ibWhaleRecord(w, v, 'USDT'); }
+    } catch(e) {}
+    ibWhaleState.cursor = (ibWhaleState.cursor + 1) % IB_WALLETS.length;
+    ibWhaleState.lastCycle = Date.now();
+    ibRenderWhales(); // оновлюємо таблицю/статус після кожного тика
+  }
+}
+
+async function ibWhaleEthUsdtCycle() {
+  const map = await ibEthUsdtAll();
+  if (!map) return;
+  IB_WALLETS.filter(w => w.k === 'usdte').forEach(w => {
+    const v = map[w.a.toLowerCase()];
+    if (v !== undefined) ibWhaleRecord(w, v, 'USDT');
+  });
+  ibRenderWhales();
+}
+
+// Опційний whale-alert.io feed
+async function ibWhaleAlertFeed() {
+  if (!IB.keys.whaleAlert) return;
+  try {
+    const url = 'https://api.whale-alert.com/v1/transactions?min_value=10000000&limit=25&api_key=' + encodeURIComponent(IB.keys.whaleAlert);
+    const d = await smartFetch(url);
+    (d.transactions || []).forEach(t => {
+      if (ibDedupe('wa:' + (t.hash || t.id), 7200000)) {
+        const from = (t.from && t.from.owner) || 'unknown';
+        const to = (t.to && t.to.owner) || 'unknown';
+        ibWhaleState.alerts.unshift({ t: Date.now() * 1, l: from + ' → ' + to, ch: t.symbol || '', unit: t.symbol ? t.symbol.toUpperCase() : '', delta: t.amount || 0, usd: t.amount_usd || 0, cls: 'neutral', major: (t.amount_usd || 0) >= 100000000, txt: (t.amount || 0).toLocaleString('en-US', {maximumFractionDigits: 2}) + ' ' + (t.symbol || '').toUpperCase() + ' (' + ibFmtUsd(t.amount_usd || 0) + ') — whale-alert: ' + from + ' → ' + to, wa: true });
+        if (ibWhaleState.alerts.length > 40) ibWhaleState.alerts.length = 40;
+        ibRenderWhales();
+      }
+    });
+    ibWhaleSave();
+  } catch(e) {}
+}
+
+function ibWhalePressure() {
+  const now = Date.now();
+  let p = 0;
+  ibWhaleState.alerts.forEach(al => {
+    if (al.wa) { p += al.usd >= 100000000 ? 20 : 0; return; }
+    const ageMin = (now - al.t) / 60000;
+    if (ageMin > 90) return;
+    const decay = Math.max(0, 1 - ageMin / 90);
+    let impact = al.major ? 35 : 12;
+    if (al.cls === 'bull') impact = al.major ? -30 : -10; // акумуляція знижує ризик
+    p += impact * decay;
+  });
+  return Math.max(0, Math.min(100, Math.round(p)));
+}
+
+function ibRenderWhales() {
+  const st = document.getElementById('whaleStatus');
+  const fb = document.getElementById('whaleAlerts');
+  const tb = document.getElementById('whaleTable');
+  if (!st) return;
+  const now = Date.now();
+  const recent = ibWhaleState.alerts.filter(a => now - a.t < 6 * 3600000).slice(0, 8);
+  st.innerHTML = 'У списку: <b>' + IB_WALLETS.length + '</b> гаманців (BTC ×' + IB_WALLETS.filter(w=>w.k==='btc').length + ' • ETH ×' + IB_WALLETS.filter(w=>w.k==='eth').length + ' • USDT-ERC20 ×' + IB_WALLETS.filter(w=>w.k==='usdte').length + ' • USDT-TRC20 ×' + IB_WALLETS.filter(w=>w.k==='usdtt').length + ') • Опитано у поточному колі: ' + (ibWhaleState.cursor) + '/' + IB_WALLETS.length + ' • Опційний whale-alert: ' + (IB.keys.whaleAlert ? 'підключено' : 'вимкнено (ключ у налаштуваннях)');
+  fb.innerHTML = recent.length ? recent.map(al => {
+    const hh = new Date(al.t).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+    const cls = al.major ? 'major' : (Math.abs(al.usd) > 25000000 ? 'mid' : '');
+    const dirBadge = al.cls === 'bear' ? '<span class="badge-out">▼ ТИСК</span>' : al.cls === 'bull' ? '<span class="badge-in">▲ АКУМУЛЯЦІЯ</span>' : '<span class="badge-out">● РУХ</span>';
+    return '<div class="whale-alert-item ' + cls + '">' + dirBadge + ' <span class="whale-tag">' + al.ch.toUpperCase() + '</span><b>' + al.l + '</b>: ' + al.txt + '<span class="wa-time">' + hh + '</span></div>';
+  }).join('') : '<div style="font-size:12px; color:#8ab;">Дельти фіксуються від моменту відкриття сторінки (снапшот у localStorage). Рухи китів з\'являться тут автоматично.</div>';
+
+  // компактна таблиця балансових змін за сесію
+  const rows = IB_WALLETS.map(w => {
+    const key = w.k + ':' + w.a.toLowerCase();
+    const snap = ibWhaleState.snap[key];
+    if (!snap) return null;
+    const unit = w.k === 'btc' ? 'BTC' : w.k === 'eth' ? 'ETH' : 'USDT';
+    return '<tr><td>' + w.ch.toUpperCase() + '</td><td>' + w.l + '</td><td style="text-align:right;">' + snap.v.toLocaleString('en-US', {maximumFractionDigits: 2}) + ' ' + unit + '</td></tr>';
+  }).filter(Boolean).slice(0, 50);
+  tb.innerHTML = rows.length ? '<table class="data-table" style="font-size:11.5px;"><thead><tr><th>МЕРЕЖА</th><th>ГАМАНЕЦЬ</th><th>БАЛАНС</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' : '⏳ Снапшот ще формується...';
+}
+
+ibWhaleCycleTick(); setInterval(ibWhaleCycleTick, 15000);
+ibWhaleEthUsdtCycle(); setInterval(ibWhaleEthUsdtCycle, 180000);
+ibWhaleAlertFeed(); setInterval(ibWhaleAlertFeed, 150000);
+ibRenderWhales();
+window.__ibWhale = ibWhaleState;
+
+/* ==============================================
+   8. V5 МОДУЛЬ C: NEWS RADAR (RSS + СЕНТИМЕНТ)
+   ============================================== */
+const IB_FEEDS = [
+  { name: 'GoogleNews', url: 'https://news.google.com/rss/search?q=bitcoin+OR+crypto&hl=en-US&gl=US&ceid=US:en' },
+  { name: 'Cointelegraph', url: 'https://cointelegraph.com/rss' },
+  { name: 'Decrypt', url: 'https://decrypt.co/feed' }
+];
+const IB_LEXICON_BULL = [
+  [/rate cut|cutting rates|dovish/i, 2], [/surge|soars?|rally|jumps?/i, 1.5],
+  [/record (high|inflow)|all-time high|ath/i, 2], [/inflow[s]?/i, 1.5],
+  [/approve[sd]?|approval/i, 1.5], [/adopt|adoption/i, 1],
+  [/accumulat|buy[s]? the dip|bullish|breakout/i, 1.5],
+  [/partnership|integrat|upgrade|launch/i, 1], [/stimulus|money printing|liquidity/i, 1],
+  [/recover|rebound|reclaim/i, 1], [/коригу(ється|вався) вгору|зростає|памп/i, 1.5]
+];
+const IB_LEXICON_BEAR = [
+  [/rate hike|hawkish|higher for longer/i, 2], [/hack|hackers?|exploit|breach|stolen|drain/i, 2.5],
+  [/crash|plunge|dump|tumble|slump|plummets?/i, 2], [/liquidat(ion|ed)[s]?/i, 1.5],
+  [/outflow[s]?/i, 1.5], [/sell-?off|bearish|fear|panic/i, 1.5],
+  [/lawsuit|sues|probe|indict|charges|fraud|guilty/i, 1.5],
+  [/ban[s]?|banned|crackdown|seize[sd]?|seizure/i, 1.5],
+  [/default|bankrupt|insolven/i, 2], [/tariff[s]?|war|escalat/i, 1],
+  [/warns?|warning|risk of/i, 1], [/herzlich|die|dead/i, 0]
+];
+const ibNewsState = { items: [], pressure: 0, breaking: [], lastFetch: 0 };
+
+function ibNewsScore(title) {
+  let s = 0;
+  IB_LEXICON_BULL.forEach(([re, w]) => { if (re.test(title)) s += w; });
+  IB_LEXICON_BEAR.forEach(([re, w]) => { if (re.test(title)) s -= w; });
+  return s;
+}
+function ibParseFeed(xmlText, srcName) {
+  try {
+    const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+    const out = [];
+    doc.querySelectorAll('item').forEach(it => {
+      const t = (it.querySelector('title') || {}).textContent || '';
+      const d = (it.querySelector('pubDate') || {}).textContent || '';
+      out.push({ src: srcName, title: t.trim(), d: new Date(d), score: ibNewsScore(t.trim()) });
+    });
+    return out;
+  } catch(e) { return []; }
+}
+
+async function ibFetchNews() {
+  const results = await Promise.all(IB_FEEDS.map(async f => {
+    try { return ibParseFeed(await smartFetch(f.url, 'text'), f.name); } catch(e) { return []; }
+  }));
+  const now = Date.now();
+  let items = results.flat()
+    .filter(n => n.d && !isNaN(n.d.getTime()) && (now - n.d.getTime()) < 8 * 3600000)
+    .sort((a, b) => b.d - a.d).slice(0, 60);
+  if (!items.length) {
+    // фолбек на останній вдалий кеш фідів (до 6 год)
+    try {
+      const cache = JSON.parse(localStorage.getItem('ib_news_cache') || 'null');
+      if (cache && now - cache.ts < 6 * 3600000 && (cache.items || []).length) {
+        items = cache.items; ibNewsState.stale = true;
+      }
+    } catch(e) {}
+  } else {
+    ibNewsState.stale = false;
+    try { localStorage.setItem('ib_news_cache', JSON.stringify({ ts: now, items: items.slice(0, 30).map(n => ({ src: n.src, title: n.title, d: n.d.toISOString(), score: n.score })) })); } catch(e) {}
+  }
+  ibNewsState.items = items;
+  // вага: свіжіші — сильніші; тиск = сума (score × вага) нормована
+  let raw = 0, breaking = [];
+  ibNewsState.items.forEach(n => {
+    const ageH = (now - n.d.getTime()) / 3600000;
+    const wgt = Math.max(0.15, 1 - ageH / 8);
+    raw += n.score * wgt;
+    if (/breaking|just in|urgent/i.test(n.title)) breaking.push(n);
+    if (/\$[0-9.,]+\s?(b|billion|m|million)\b/i.test(n.title) && /mov|transfer|transfer|withdraw|deposit|buy|sell/i.test(n.title)) n.whaleNews = true;
+  });
+  ibNewsState.pressure = Math.max(-100, Math.min(100, Math.round(raw * 9)));
+  ibNewsState.breaking = breaking;
+  ibNewsState.lastFetch = now;
+  ibRenderNews();
+  if (breaking.length && ibDedupe('news-brk:' + breaking[0].title, 1800000)) {
+    ibToast('crit', 'BREAKING NEWS', breaking[0].title, 12000);
+    ibBeep([760, 900, 760]);
+    ibTitleFlash('BREAKING: ' + breaking[0].title.slice(0, 60), 14);
+  }
+}
+
+function ibRenderNews() {
+  const meter = document.getElementById('newsFill');
+  const num = document.getElementById('newsNum');
+  const list = document.getElementById('newsList');
+  if (!meter || !list) return;
+  const p = ibNewsState.pressure;
+  meter.style.width = (50 + p / 2) + '%';
+  meter.style.background = p > 20 ? '#0f0' : p < -20 ? '#f0f' : '#ffa500';
+  num.textContent = (p > 0 ? '+' : '') + p;
+  num.style.color = p > 20 ? '#0f0' : p < -20 ? '#f0f' : '#ffa500';
+  const verdict = p > 45 ? 'БИЧИЙ НОВИННИЙ ПОТІК — топ-новини заливають оптимізм' :
+    p > 20 ? 'помірно бичачий фон' :
+    p < -45 ? 'ВЕДМЖИЙ НОВИННИЙ ШТОРМ — негатив домінує, ризик панічних продажів' :
+    p < -20 ? 'помірно ведмежий фон' : 'новинний фон нейтральний';
+  const items = ibNewsState.items.slice(0, 9).map(n => {
+    const hh = n.d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+    let badges = '';
+    if (n.score >= 1.5) badges += '<span class="n-badge bull">BULL</span>';
+    if (n.score <= -1.5) badges += '<span class="n-badge bear">BEAR</span>';
+    if (/breaking|just in|urgent/i.test(n.title)) badges += '<span class="n-badge brk">BREAKING</span>';
+    if (n.whaleNews) badges += '<span class="n-badge whale">WHALE</span>';
+    return '<div class="news-item"><span class="ns">' + hh + ' ' + n.src.toUpperCase() + '</span>' + badges + '<a href="#" onclick="return false;" title="' + n.title.replace(/"/g, '') + '">' + n.title + '</a></div>';
+  }).join('');
+  list.innerHTML = (items || '⏳ Фіди ще завантажуються або недоступні через проксі...') +
+    '<div style="font-size:11px; color:#8ab; margin-top:8px;">Вердикт моделі: <b>' + verdict + '</b> • Опрацьовано заголовків: ' + ibNewsState.items.length + ' • Оновлено: ' + (ibNewsState.lastFetch ? new Date(ibNewsState.lastFetch).toLocaleTimeString('uk-UA') : '—') + '</div>';
+}
+
+ibFetchNews();
+setInterval(ibFetchNews, 180000);
+window.__ibNews = ibNewsState;
+
+/* ==============================================
+   9. V5 МОДУЛЬ D: LEVERAGE RADAR (FUNDING + OI)
+   ============================================== */
+const ibLevState = { cards: [], state: 'neutral', lastFetch: 0 };
+const IB_FAPI_SYMBOLS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'];
+
+async function ibFetchLev() {
+  const out = [];
+  for (const sym of IB_FAPI_SYMBOLS) {
+    let funding = null, oiNow = null, oiPrev = null;
+    try {
+      const r = await timedFetch('https://fapi.binance.com/fapi/v1/premiumIndex?symbol=' + sym, 9000);
+      const d = await r.json();
+      const f = parseFloat(d.lastFundingRate);
+      funding = isNaN(f) ? null : f * 100; // % за 8 год
+    } catch(e) {}
+    try {
+      const r = await timedFetch('https://fapi.binance.com/futures/data/openInterestHist?symbol=' + sym + '&period=1h&limit=25', 9000);
+      const d = await r.json();
+      if (Array.isArray(d) && d.length >= 2) {
+        oiNow = parseFloat(d[d.length - 1].sumOpenInterestValue);
+        oiPrev = parseFloat(d[0].sumOpenInterestValue);
+      }
+    } catch(e) {}
+    out.push({ sym, funding, oiNow, oiPrev, oiChg: (oiNow && oiPrev) ? (oiNow - oiPrev) / oiPrev * 100 : null });
+  }
+  ibLevState.cards = out;
+  ibLevState.lastFetch = Date.now();
+  ibLevState.state = ibLevVerdict();
+  ibRenderLev();
+}
+
+function ibLevVerdict() {
+  const btc = ibLevState.cards.find(c => c.sym === 'BTCUSDT');
+  if (!btc || btc.funding === null || btc.oiChg === null) return 'unknown';
+  if (btc.funding > 0.05 && btc.oiChg > 5) return 'longCrowd';
+  if (btc.funding > 0.08) return 'longCrowd';
+  if (btc.funding < -0.03 && btc.oiChg > 3) return 'shortCrowd';
+  if (btc.funding < -0.06) return 'shortCrowd';
+  return 'neutral';
+}
+
+function ibRenderLev() {
+  const grid = document.getElementById('levGrid');
+  if (!grid) return;
+  if (!ibLevState.cards.length) { grid.innerHTML = '<div class="alert-box bg-warning">⚠️ Binance Futures API недоступний з цього браузера. Модуль плечей у деградованому режимі.</div>'; return; }
+  grid.innerHTML = ibLevState.cards.map(c => {
+    const f = c.funding !== null ? (c.funding > 0 ? '+' : '') + c.funding.toFixed(4) + '% / 8г' : 'н/д';
+    const oi = c.oiNow !== null ? ibFmtUsd(c.oiNow) : 'н/д';
+    const oc = c.oiChg !== null ? (c.oiChg > 0 ? '+' : '') + c.oiChg.toFixed(2) + '% / 24г' : 'н/д';
+    let state = '<span style="color:#0f0;">баланс перенаселеності</span>', cls = '';
+    if (c.funding > 0.05) { state = '<span style="color:#f0f;">ЛОНГИ ПЕРЕНАСЕЛЕНІ — платять за утримання, сухе паливо для сквізу</span>'; cls = 'bg-danger'; }
+    else if (c.funding < -0.03) { state = '<span style="color:#ffa500;">ШОРТИ ПЕРЕНАСЕЛЕНІ — ризик шорт-сквізу вгору</span>'; cls = 'bg-warning'; }
+    else if (c.funding !== null && c.funding >= 0.02) state = '<span style="color:#ffa500;">лонги помірно платять</span>';
+    return '<div class="lev-card"><div class="lv-sym">' + c.sym.replace('USDT', '') + '/USDT PERP</div>' +
+      '<div class="lv-row"><span>Funding:</span><b>' + f + '</b></div>' +
+      '<div class="lv-row"><span>Open Interest:</span><b>' + oi + '</b></div>' +
+      '<div class="lv-row"><span>ΔOI 24год:</span><b>' + oc + '</b></div>' +
+      '<div class="lv-state">' + state + '</div></div>';
+  }).join('');
+}
+
+ibFetchLev();
+setInterval(ibFetchLev, 120000);
+window.__ibLev = ibLevState;
+
+/* ==============================================
+   10. V5 МОДУЛЬ E: СИТУАЦІЙНИЙ ЦЕНТР (АГРЕГАТОР)
+   ============================================== */
+function ibFundingRisk() {
+  const s = window.__ibLev ? window.__ibLev.state : 'unknown';
+  if (s === 'longCrowd') return { r: 45, txt: 'Лонги перенаселені (funding/OI)' };
+  if (s === 'shortCrowd') return { r: 30, txt: 'Шорти перенаселені — можливий сквіз вгору' };
+  return { r: 8, txt: 'Плечі збалансовані' };
+}
+
+function ibRenderCenter() {
+  const line = document.getElementById('ibStandupLine');
+  const fill = document.getElementById('ibCrFill');
+  const num = document.getElementById('ibCrNum');
+  const label = document.getElementById('ibCrLabel');
+  const actions = document.getElementById('ibActions');
+  if (!line) return;
+
+  const trade = window.__ibTrade || { dir: 'WAIT' };
+  const ev = ibEventsState.top;
+  const now = Date.now();
+  const evMins = ev ? Math.round((ev.d.getTime() - now) / 60000) : null;
+  const evRisk = ev ? ev.risk : 0;
+  const whaleP = ibWhalePressure();
+  const newsP = Math.abs(ibNewsState.pressure);
+  const fund = ibFundingRisk();
+
+  const combined = Math.max(evRisk, whaleP, Math.round(newsP * 0.6), fund.r);
+  const combinedCls = combined >= 60 ? '#f0f' : combined >= 35 ? '#ffa500' : '#0f0';
+  fill.style.width = combined + '%';
+  fill.style.background = combinedCls;
+  num.textContent = combined + '%';
+  num.style.color = combinedCls;
+  label.textContent = 'СУКУПНИЙ РИЗИК ДЛЯ ' + (trade.dir === 'WAIT' ? 'РИНКУ (48 ГОД)' : trade.dir + '-ПОЗИЦІЇ (48 ГОД)');
+
+  // рядок статусів
+  const evChip = ev && evMins > -2
+    ? '<span class="su-chip ' + (evRisk >= 60 ? 'short' : evRisk >= 35 ? 'wait' : 'long') + '">Події: <b>' + ev.title.slice(0, 34) + (ev.title.length > 34 ? '…' : '') + '</b> через ' + (evMins >= 1440 ? Math.round(evMins / 1440) + ' дн' : evMins >= 60 ? Math.floor(evMins / 60) + 'г ' + (evMins % 60) + 'хв' : Math.max(0, evMins) + 'хв') + ' • ризик ' + evRisk + '%</span>'
+    : '<span class="su-chip long">Календар: <b>чисто на 48 год</b></span>';
+  const whaleChip = whaleP >= 35
+    ? '<span class="su-chip short">Кити: <b>ТИСК ' + whaleP + '%</b> — великі рухи за 1.5 год</span>'
+    : whaleP > 0 ? '<span class="su-chip wait">Кити: локальні рухи (' + whaleP + ')</span>'
+    : '<span class="su-chip long">Кити: <b>спокій</b></span>';
+  const newsChip = ibNewsState.pressure <= -35
+    ? '<span class="su-chip short">Новини: <b>' + ibNewsState.pressure + '</b> ведмежий потік</span>'
+    : ibNewsState.pressure >= 35 ? '<span class="su-chip long">Новини: <b>+' + ibNewsState.pressure + '</b> бичачий потік</span>'
+    : '<span class="su-chip wait">Новини: ' + (ibNewsState.pressure > 0 ? '+' : '') + ibNewsState.pressure + ' нейтрально</span>';
+  const fundChip = fund.r >= 40
+    ? '<span class="su-chip short">Плечі: <b>' + fund.txt + '</b></span>'
+    : '<span class="su-chip long">Плечі: ' + fund.txt.toLowerCase() + '</span>';
+  line.innerHTML =
+    '<span class="su-chip ' + (trade.dir === 'LONG' ? 'long' : trade.dir === 'SHORT' ? 'short' : 'wait') + '">СИГНАЛ: <b>' + trade.dir + '</b></span>' +
+    evChip + whaleChip + newsChip + fundChip;
+
+  // список дій
+  const acts = [];
+  if (trade.dir === 'LONG' && ev && evRisk >= 50 && evMins > 0 && evMins < 480) {
+    const closeBy = new Date(ev.d.getTime() - 15 * 60000).toLocaleTimeString('uk-UA', { timeZone: 'Europe/Kiev', hour: '2-digit', minute: '2-digit' });
+    acts.push('ЗАКРИЙ/СКОРОТИ ЛОНГ до ' + closeBy + ' (Київ): "' + ev.title + '" через ' + Math.floor(evMins / 60) + 'г ' + (evMins % 60) + 'хв — історична волатильність події ' + evRisk + '% для лонга.');
+  }
+  if (trade.dir === 'LONG' && fund.r >= 45) acts.push('Перенаселені лонги (funding + OI росте): не додавай об\'єм, підтягни стоп під рівень; ризик лонг-сквізу при першій дротині.');
+  if (ev && ev.base >= 80 && evMins > 0 && evMins < 120) acts.push('Мегаподія (FOMC/CPI/NFP) менше ніж через 2 год: нові вхідні УНИКУВАТИ до виходу даних і перших 30 хв після.');
+  if (whaleP >= 50) acts.push('Кити активно роздають (тиск ' + whaleP + '% за 1.5 год): перевір блок Whale Radar нижче — якщо це розпакування cold-резерву, не лови ніж.');
+  if (ibNewsState.pressure <= -50) acts.push('Новинний шторм (' + ibNewsState.pressure + '): системні негативи люблять приходити пакетами — скороти плече до мінімального.');
+  if (ibNewsState.pressure >= 55 && trade.dir === 'WAIT') acts.push('Бичачий новинний потік при WAIT-сигналі: готуй план на пул-бек лонга, але чекай підтвердження ціною.');
+  if (window.__ibNews && window.__ibNews.breaking.length) acts.push('BREAKING у фідах: "' + window.__ibNews.breaking[0].title.slice(0, 70) + '" — звіряй модулі перед будь-якою дією.');
+  if (!acts.length) acts.push('Конфліктів не знайдено: сигнал, календар, кити, новини і плечі узгоджені. Виконуй план за сигналом і тримай стопи.');
+  actions.innerHTML = '<div class="ac-title">ОПЕРАТИВНІ ДІЇ ДЛЯ ТВОЄЇ ПОЗИЦІЇ:</div>' + acts.map(a => '<div class="action-item">' + a + '</div>').join('');
+
+  // критична тривога
+  if (combined >= 60 && ibDedupe('combined-' + Math.round(Date.now() / 900000), 900000)) {
+    ibToast('crit', 'СИТУАЦІЙНИЙ ЦЕНТР', 'Сукупний ризик ' + combined + '%: ' + (ev && evRisk >= 50 ? 'календар (' + ev.title + ')' : whaleP >= 50 ? 'рухи китів' : 'новини/плечі') + '. Дивись блок дій.', 12000);
+    ibBeep([660, 520, 660, 520]);
+    ibTitleFlash('РИЗИК ' + combined + '% — СИТУАЦІЙНИЙ ЦЕНТР', 16);
+  }
+}
+
+ibRenderCenter();
+setInterval(ibRenderCenter, 30000);
+
 
 /* ==============================================
    4. ІНІЦІАЛІЗАЦІЯ СТАНДАРТНИХ ГРАФІКІВ (ECONOMY)

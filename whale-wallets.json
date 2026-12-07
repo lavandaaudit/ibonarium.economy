@@ -1,0 +1,361 @@
+{
+ "_meta": {
+  "version": "v5",
+  "зібрано": "2026-12-07",
+  "джерела": "Tronscan official tags / Ethplorer top holders / Arkham / DOJ news reports / mempool.space",
+  "зaувага": "Скопіюй зміни у масив IB_WALLETS всередині index.html (розділ 7)"
+ },
+ "wallets": [
+  {
+   "a": "bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97",
+   "ch": "btc",
+   "k": "btc",
+   "l": "Bitfinex Cold Wallet",
+   "src": "Arkham/bitinfocharts"
+  },
+  {
+   "a": "bc1qa5wkgaew2dkv56kfvj49j0av5nml45x9ek9hz6",
+   "ch": "btc",
+   "k": "btc",
+   "l": "Уряд США (Silk Road)",
+   "src": "Arkham/DOJ"
+  },
+  {
+   "a": "bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt",
+   "ch": "btc",
+   "k": "btc",
+   "l": "Уряд США (сейф хаку Bitfinex)",
+   "src": "Arkham/FBI"
+  },
+  {
+   "a": "0xF977814e90dA44bFA03b6295A0616a897441aceC",
+   "ch": "eth",
+   "k": "eth",
+   "l": "Binance 8 (Cold)",
+   "src": "Arkham"
+  },
+  {
+   "a": "0x47ac0fb4f2d84898e4d9e7b4dab3c24507a6d503",
+   "ch": "eth",
+   "k": "eth",
+   "l": "Binance 2",
+   "src": "Etherscan"
+  },
+  {
+   "a": "0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe",
+   "ch": "eth",
+   "k": "eth",
+   "l": "Ethereum Foundation",
+   "src": "Etherscan"
+  },
+  {
+   "a": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+   "ch": "eth",
+   "k": "eth",
+   "l": "Vitalik.eth",
+   "src": "ENS/etherscan"
+  },
+  {
+   "a": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+   "ch": "eth",
+   "k": "eth",
+   "l": "Стейкінг-контракт ETH",
+   "src": "protocol",
+   "stake": true
+  },
+  {
+   "a": "0xf977814e90da44bfa03b6295a0616a897441acec",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Binance 8 (Cold) • USDT",
+   "src": "Ethplorer #1"
+  },
+  {
+   "a": "0x47ac0fb4f2d84898e4d9e7b4dab3c24507a6d503",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Binance 2 • USDT",
+   "src": "Ethplorer #2"
+  },
+  {
+   "a": "0x6c96de32cea08842dcc4058c14d3aaad7fa41dee",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Upbit • USDT",
+   "src": "Ethplorer #3"
+  },
+  {
+   "a": "0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #4",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0x835678a611b28684005a5e2233695fb6cbbb0007",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #5",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #6",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #7",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0x23878914efe38d27c4d67ab83ed1b93a74d4086a",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #8",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0x98adef6f2ac8572ec48965509d69a8dd5e8bba9d",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #9",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0xc5451b523d5fffe1351337a221688a62806ad91a",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #10",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0x42436286a9c8d63aafc2eebbca193064d68068f2",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #11",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0x69a722f0b5da3af02b4a205d6f0c285f4ed8f396",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #12",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0x65a0947ba5175359bb457d3b34491edf4cbf7997",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #13",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0xcba38020cd7b6f51df6afaf507685add148f6ab6",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #14",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0x5c52cc7c96bde8594e5b77d5b76d042cb5fae5f2",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #15",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0xe9172daf64b05b26eb18f07ac8d6d723acb48f99",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #16",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0x461249076b88189f8ac9418de28b365859e46bfd",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #17",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0xa7c0d36c4698981fab42a7d8c783674c6fe2592d",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #18",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0xb0a27099582833c0cb8c7a0565759ff145113d64",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #19",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "0xf833685f98eba1b99947d418c9512d27c8193b1a",
+   "ch": "eth",
+   "k": "usdte",
+   "l": "Кит USDT #20",
+   "src": "Ethplorer"
+  },
+  {
+   "a": "TKHuVq1oKVruCGLvqVexFs6dawKv6fQgFs",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Tether Treasury",
+   "src": "Tronscan #1"
+  },
+  {
+   "a": "TJCo98saj6WND61g1uuKwJ9GMWMT9WkJFo",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Binance 3",
+   "src": "Tronscan #2"
+  },
+  {
+   "a": "TMauqkA78pfysSTn8jD1dvEUkjme2gEEdn",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #3",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TRdfD4J3ddSMV5nu5hFDvwzQA4MLS3XdiV",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #4",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TXFBqBbqJommqZf7BV8NNYzePh97UmJodJ",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Bitfinex (TRON)",
+   "src": "Tronscan #5"
+  },
+  {
+   "a": "TG5iBMQPrDzJJAUM8GMVBf1hRaJ1wvzsGi",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #6",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TWd4WrZ9wn84f5x1hZhL4DHvk738ns5jwb",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Binance-Cold 2 (TRON)",
+   "src": "Tronscan/Arkham"
+  },
+  {
+   "a": "TUWAjsUGdGA6FeFeTqgWsqNNbLaoPzakGR",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #8",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TPsMJ3BE9ixSQ7guFbVLZ4eou6SATBSqHH",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #9",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TRSKhXD5qSekLUxfwYxR1zA5kwTLhke2Rx",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #10",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #11",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TYQc5j8AA3dBh17oDGv1fH2pGswofV3ArP",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #12",
+   "src": "Tronscan"
+  },
+  {
+   "a": "THHiKCHNQKxrZiRy4rrqy5jitSP3nUvhJY",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #13",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TTiDLWE6fZK8okMJv6ijg42yrH6W2pjSr9",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #14",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TJTKCzQpsG19CSMYF9TPtxz6wSHPSyeKfa",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Binance-Hot 12",
+   "src": "Tronscan #15"
+  },
+  {
+   "a": "TFvuXyB7AhCV7jZcC9uukZDqrqCvsZQMJh",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #16",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TTH75Z9rfRgzCLNDDYBaR2WjUvuSDRtSMg",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Bybit Cold",
+   "src": "Tronscan #17"
+  },
+  {
+   "a": "TFAxireFhrca32XpKaTwABbrNyxSrM6twe",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #18",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TG2CMGxnTPgQ6V58kiKd7wbyN8ewtAmY76",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Kraken: Hot Wallet",
+   "src": "Tronscan #19"
+  },
+  {
+   "a": "TKhXDEshLkYEYfaPzvKfEj8zCztSqDNUw2",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #20",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TCTogwNHDysu9peKtREQkRLsRe7oCFuLMm",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #21",
+   "src": "Tronscan"
+  },
+  {
+   "a": "TVjuTE3V5bMVdpfNhid8kD2v35T2k1u1Br",
+   "ch": "tron",
+   "k": "usdtt",
+   "l": "Кит TRON #22",
+   "src": "Tronscan"
+  }
+ ]
+}
